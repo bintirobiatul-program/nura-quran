@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f4a36">
+<title>Makharijul Huruf | Nūra Qur`an</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --latar:#f6f1e3; --kertas:#fffcf3; --teks:#1b2e25; --lembut:#5c685f; --hijau:#0f4a36; --emas:#b08d3c; --garis:#e2d8ba;
+  --font-ui:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; --font-arab:"Amiri Quran","Scheherazade New","Traditional Arabic","Noto Naskh Arabic",serif; }
+:root[data-tema="gelap"] { --latar:#07201a; --kertas:#0e2d23; --teks:#eee6d0; --lembut:#a5b4a4; --hijau:#86c9a6; --emas:#d9b86c; --garis:#24473a; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="terang"]) { --latar:#07201a; --kertas:#0e2d23; --teks:#eee6d0; --lembut:#a5b4a4; --hijau:#86c9a6; --emas:#d9b86c; --garis:#24473a; } }
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+:root[data-tema="terang"] { color-scheme: light; } :root[data-tema="gelap"] { color-scheme: dark; }
+body { margin:0; background:var(--latar); color:var(--teks); font-family:var(--font-ui); line-height:1.6; padding-bottom:env(safe-area-inset-bottom,0px); }
+a { color:var(--hijau); text-decoration:none; font-weight:700; }
+:focus-visible { outline:3px solid var(--emas); outline-offset:2px; }
+.header { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--latar); border-bottom:1px solid var(--garis); padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px; }
+.btn { height:40px; padding:0 12px; border:1px solid var(--garis); border-radius:8px; background:var(--kertas); color:var(--teks); font:inherit; font-weight:700; cursor:pointer; }
+main { max-width:760px; margin:0 auto; padding:20px 20px 48px; }
+h1 { text-align:center; margin:6px 0 4px; font-size:1.6rem; }
+.sub { text-align:center; color:var(--lembut); margin:0 0 8px; }
+h2 { margin:28px 0 2px; padding-bottom:6px; border-bottom:2px solid var(--emas); color:var(--hijau); font-size:1.2rem; }
+.ket { margin:4px 0 10px; color:var(--lembut); font-size:.95rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(78px, 1fr)); gap:8px; }
+.huruf { display:flex; flex-direction:column; align-items:center; padding:8px 4px; border:1px solid var(--garis); border-radius:10px; background:var(--kertas); color:var(--teks); font:inherit; cursor:pointer; }
+.huruf:hover { border-color:var(--emas); }
+.huruf .arab { font-size:2.2rem; line-height:1.6; }
+.huruf small { color:var(--lembut); }
+.arab { font-family:var(--font-arab); direction:rtl; }
+.info { margin-top:12px; padding:12px 14px; background:var(--kertas); border:1px solid var(--garis); border-radius:10px; }
+.catatan { margin-top:28px; padding:14px 16px; border-left:4px solid var(--emas); background:var(--kertas); color:var(--lembut); border-radius:6px; }
+dialog { width:min(480px, calc(100% - 24px)); padding:0; border:1px solid var(--garis); border-radius:14px; background:var(--kertas); color:var(--teks); }
+dialog::backdrop { background:rgba(0,0,0,.5); }
+.dlg { padding:20px; text-align:center; }
+.dlg .besar { font-family:var(--font-arab); font-size:5rem; line-height:1.5; color:var(--emas); }
+.dlg h3 { margin:0; font-size:1.2rem; }
+.dlg .tempat { margin-top:14px; padding:10px 12px; border:1px solid var(--garis); border-radius:8px; text-align:left; }
+.dlg .tempat strong { color:var(--hijau); }
+.dlg .latihan { margin-top:14px; font-family:var(--font-arab); font-size:2rem; direction:rtl; letter-spacing:.3em; }
+.dlg .btn { margin-top:16px; }
+@media (max-width:600px) { .header { padding-left:14px; padding-right:14px; } main { padding:16px 12px 40px; } }
+.metode { margin:14px 0 0; padding:12px 16px; background:var(--kertas); border:1px solid var(--garis); border-radius:10px; }
+.metode strong { color:var(--hijau); }
+.metode ol { margin:6px 0 0; padding-left:20px; }
+.sifat { margin-top:10px; padding:12px 14px; background:var(--kertas); border:1px solid var(--garis); border-radius:10px; }
+.sifat .arab { font-size:1.4rem; color:var(--emas); letter-spacing:.12em; }
+.pasang { margin-top:10px; padding:12px 14px; background:var(--kertas); border:1px solid var(--garis); border-radius:10px; }
+.pasang .arab { font-size:2rem; color:var(--emas); letter-spacing:.2em; display:block; }
+.tabel { overflow-x:auto; margin-top:8px; }
+.tabel table { width:100%; border-collapse:collapse; background:var(--kertas); border:1px solid var(--garis); }
+.tabel th, .tabel td { padding:8px 10px; border-bottom:1px solid var(--garis); text-align:left; vertical-align:top; }
+.tabel th { color:var(--hijau); }
+.tabel .arab { font-size:1.4rem; }
+.opsi { display:grid; gap:8px; margin-top:10px; }
+.pilih { padding:10px 12px; border:1px solid var(--garis); border-radius:10px; background:var(--latar); color:var(--teks); font:inherit; text-align:left; cursor:pointer; }
+.pilih.benar { background:#1f7a4f; border-color:#1f7a4f; color:#fff; }
+.pilih.salah { background:#a33a3a; border-color:#a33a3a; color:#fff; }
+.skor { margin-top:14px; font-weight:700; color:var(--hijau); text-align:center; }
+</style>
+</head>
+<body>
+<header class="header">
+    <a href="index.html">← Nūra Qur`an</a>
+    <button class="btn" id="btn-tema" aria-label="Ganti tema terang atau gelap">Tema</button>
+</header>
+
+<main>
+    <h1>Makharijul Huruf</h1>
+    <p class="sub">Tempat keluarnya huruf hijaiyah. Ketuk sebuah huruf untuk melihat penjelasannya.</p>
+    <div class="metode"><strong>Cara latihan yang efektif</strong>
+        <ol>
+            <li>Kuasai makhraj lebih dulu sebelum mendalami tajwid.</li>
+            <li>Ucapkan tiap huruf dengan fathah, kasrah, dan dhammah (ada di setiap huruf).</li>
+            <li>Baca pelan dan jelas, tanpa mengeja, lalu ulangi beberapa kali.</li>
+            <li>Minta guru menyimak, karena telinga guru menjadi penilai yang paling tepat.</li>
+        </ol>
+    </div>
+    <div id="isi"></div>
+    <p class="catatan">Makhraj paling baik dipelajari dengan mendengar dan menirukan bacaan guru. Penjelasan tertulis ini membantu memahami letaknya, tetapi tidak menggantikan bimbingan langsung.</p>
+</main>
+
+<dialog id="dialog" aria-label="Penjelasan huruf">
+    <div class="dlg">
+        <div class="besar arab" id="d-huruf" lang="ar"></div>
+        <h3 id="d-nama"></h3>
+        <div id="d-tempat"></div>
+        <div class="latihan" id="d-latihan" lang="ar"></div>
+        <button class="btn" id="d-tutup">Tutup</button>
+    </div>
+</dialog>
+
+<script>
+(function () {
+    const M = {
+        jauf: ["Rongga mulut dan tenggorokan (Al-Jauf)", "Suara mengalir dari rongga mulut dan tenggorokan tanpa bertumpu pada satu titik. Dipakai untuk huruf mad: alif setelah fathah, wau sukun setelah dhammah, dan ya sukun setelah kasrah."],
+        h1: ["Pangkal tenggorokan (Aqshal Halqi)", "Bagian tenggorokan yang paling dalam, terjauh dari mulut."],
+        h2: ["Tengah tenggorokan (Wasathul Halqi)", "Bagian tengah tenggorokan."],
+        h3: ["Ujung tenggorokan (Adnal Halqi)", "Bagian tenggorokan yang paling dekat dengan mulut."],
+        l1: ["Pangkal lidah paling belakang", "Pangkal lidah paling belakang bertemu langit-langit lunak di atasnya."],
+        l2: ["Pangkal lidah, sedikit ke depan", "Sedikit lebih ke depan daripada makhraj qaf, bertemu langit-langit."],
+        l3: ["Tengah lidah", "Tengah lidah bertemu langit-langit tepat di atasnya."],
+        l4: ["Pinggir lidah", "Salah satu atau kedua pinggir lidah bertemu geraham atas."],
+        l5: ["Ujung pinggir lidah", "Ujung pinggir lidah bertemu gusi di balik gigi seri dan taring atas."],
+        l6: ["Ujung lidah (nun)", "Ujung lidah bertemu gusi gigi seri atas, sedikit di bawah makhraj lam."],
+        l7: ["Ujung lidah (ra)", "Ujung lidah, agak ke arah punggung lidah, bertemu gusi gigi seri atas, sedikit di bawah makhraj nun."],
+        l8: ["Ujung lidah dan pangkal gigi seri atas", "Ujung lidah bertemu pangkal gigi seri atas."],
+        l9: ["Ujung lidah dan gigi seri", "Ujung lidah mendekati ujung gigi seri, menyisakan celah sempit yang mengeluarkan desis."],
+        l10: ["Ujung lidah dan ujung gigi seri atas", "Ujung lidah bertemu ujung gigi seri atas."],
+        s1: ["Gigi seri atas dan bibir bawah", "Ujung gigi seri atas bertemu bagian dalam bibir bawah."],
+        s2: ["Dua bibir", "Wau: kedua bibir membulat tanpa menutup. Ba: dua bibir bagian basah bertemu. Mim: dua bibir bagian kering bertemu."]
+    };
+
+    const GRUP = [
+        { nama: "Rongga mulut (Al-Jauf)", ket: "1 makhraj. Tempat keluarnya huruf-huruf mad.", kunci: ["jauf"] },
+        { nama: "Tenggorokan (Al-Halq)", ket: "3 makhraj.", kunci: ["h1", "h2", "h3"] },
+        { nama: "Lidah (Al-Lisan)", ket: "10 makhraj, tempat keluar huruf terbanyak.", kunci: ["l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8", "l9", "l10"] },
+        { nama: "Bibir (Asy-Syafatain)", ket: "2 makhraj.", kunci: ["s1", "s2"] }
+    ];
+
+    const HURUF = [
+        ["ا", "Alif", ["jauf"]], ["ء", "Hamzah", ["h1"]], ["ه", "Ha’", ["h1"]], ["ع", "‘Ain", ["h2"]], ["ح", "Ha", ["h2"]],
+        ["غ", "Ghain", ["h3"]], ["خ", "Kha", ["h3"]], ["ق", "Qaf", ["l1"]], ["ك", "Kaf", ["l2"]], ["ج", "Jim", ["l3"]],
+        ["ش", "Syin", ["l3"]], ["ي", "Ya", ["jauf", "l3"]], ["ض", "Dhad", ["l4"]], ["ل", "Lam", ["l5"]], ["ن", "Nun", ["l6"]],
+        ["ر", "Ra", ["l7"]], ["ط", "Tha", ["l8"]], ["د", "Dal", ["l8"]], ["ت", "Ta", ["l8"]], ["ص", "Shad", ["l9"]],
+        ["س", "Sin", ["l9"]], ["ز", "Zay", ["l9"]], ["ظ", "Zha", ["l10"]], ["ذ", "Dzal", ["l10"]], ["ث", "Tsa", ["l10"]],
+        ["ف", "Fa", ["s1"]], ["و", "Wau", ["jauf", "s2"]], ["ب", "Ba", ["s2"]], ["م", "Mim", ["s2"]]
+    ];
+
+    function buat(tag, kelas, teks) {
+        const n = document.createElement(tag);
+        if (kelas) n.className = kelas;
+        if (teks !== undefined) n.textContent = teks;
+        return n;
+    }
+
+    const dlg = document.getElementById("dialog");
+
+    function buka(h) {
+        document.getElementById("d-huruf").textContent = h[0];
+        document.getElementById("d-nama").textContent = h[1];
+        const t = document.getElementById("d-tempat");
+        t.innerHTML = "";
+        h[2].forEach(function (k) {
+            const d = buat("div", "tempat");
+            d.appendChild(buat("strong", "", M[k][0]));
+            d.appendChild(buat("div", "", M[k][1]));
+            t.appendChild(d);
+        });
+        // Latihan: huruf dengan fathah, kasrah, dhammah (kecuali alif)
+        document.getElementById("d-latihan").textContent = h[0] === "ا" ? "" : h[0] + "َ " + h[0] + "ِ " + h[0] + "ُ";
+        dlg.showModal();
+    }
+
+    const isi = document.getElementById("isi");
+
+    GRUP.forEach(function (g) {
+        isi.appendChild(buat("h2", "", g.nama));
+        isi.appendChild(buat("p", "ket", g.ket));
+        const grid = buat("div", "grid");
+        HURUF.forEach(function (h) {
+            if (!h[2].some(function (k) { return g.kunci.indexOf(k) !== -1; })) return;
+            const b = buat("button", "huruf");
+            b.type = "button";
+            b.appendChild(buat("span", "arab", h[0]));
+            b.appendChild(buat("small", "", h[1]));
+            b.lastChild.previousSibling.lang = "ar";
+            b.addEventListener("click", function () { buka(h); });
+            grid.appendChild(b);
+        });
+        isi.appendChild(grid);
+    });
+
+    isi.appendChild(buat("h2", "", "Rongga hidung (Al-Khaisyum)"));
+    isi.appendChild(buat("p", "ket", "1 makhraj."));
+    isi.appendChild(buat("div", "info", "Pangkal hidung adalah tempat keluarnya dengung (ghunnah), misalnya pada nun dan mim bertasydid, serta pada bacaan idgham bighunnah, iqlab, dan ikhfa. Dengung ini bukan huruf tersendiri."));
+
+    isi.appendChild(buat("h2", "", "Sifat Huruf"));
+    isi.appendChild(buat("p", "ket", "Setelah makhraj, kenali cara huruf diucapkan. Sebagian sifat berpasangan dengan lawannya."));
+    [
+        ["Hams (berdesis, napas mengalir)", "ف ح ث ه ش خ ص س ك ت", "فَحَثَّهُ شَخْصٌ سَكَتَ", "Lawannya Jahr: semua huruf selain itu."],
+        ["Syiddah (suara tertahan)", "أ ج د ق ط ب ك ت", "أَجِدُ قَطٍّ بَكَتْ", "Antara syiddah dan rakhawah ada Tawassuth: ل ن ع م ر (لِنْ عُمَرْ). Lawannya Rakhawah: semua huruf selain itu."],
+        ["Isti’la (pangkal lidah naik, huruf tebal)", "خ ص ض غ ط ق ظ", "خُصَّ ضَغْطٍ قِظْ", "Lawannya Istifal: semua huruf selain itu (tipis)."],
+        ["Ithbaq (lidah menempel rapat ke langit-langit)", "ص ض ط ظ", "", "Lawannya Infitah: semua huruf selain itu."],
+        ["Idzlaq (ringan, keluar dari ujung lidah atau bibir)", "ف ر م ن ل ب", "فَرَّ مِنْ لُبِّ", "Lawannya Ishmat: semua huruf selain itu."]
+    ].forEach(function (s) {
+        const k = buat("div", "sifat");
+        k.appendChild(buat("strong", "", s[0]));
+        const h = buat("div", "arab", s[1]);
+        h.lang = "ar";
+        k.appendChild(h);
+        if (s[2]) { const m = buat("div", "arab", s[2]); m.lang = "ar"; k.appendChild(m); }
+        k.appendChild(buat("small", "", s[3]));
+        isi.appendChild(k);
+    });
+    isi.appendChild(buat("p", "ket", "Sifat khusus: Qalqalah (ق ط ب ج د), Shafir (ص ز س), Tafsyi (ش), Istithalah (ض), Takrir (ر), Inhiraf (ل ر), Layyin (و dan ya sukun setelah fathah), dan Ghunnah (ن م)."));
+    isi.appendChild(buat("h2", "", "Huruf yang Sering Tertukar"));
+    isi.appendChild(buat("p", "ket", "Latih membedakan huruf-huruf yang mirip bunyinya. Dengarkan guru, lalu tirukan."));
+    [
+        ["ث س ص", "Tsa: ujung lidah di ujung gigi seri atas, desis halus. Sin: ujung lidah dekat gigi seri, desis tipis. Shad: makhrajnya seperti sin tetapi dibaca tebal."],
+        ["ذ ز ظ", "Dzal: ujung lidah di ujung gigi seri atas, ringan. Zay: ujung lidah dekat gigi seri, berdesis. Zha: makhrajnya seperti dzal tetapi dibaca tebal."],
+        ["ت ط", "Ta dibaca tipis. Tha dibaca tebal dengan pangkal lidah terangkat."],
+        ["د ض", "Dal dari ujung lidah dan pangkal gigi seri atas, tipis. Dhad dari pinggir lidah dan geraham atas, tebal."],
+        ["ح ه", "Ha (ح) dari tengah tenggorokan, desisnya lebih berat. Ha (ه) dari pangkal tenggorokan, lebih ringan."],
+        ["خ غ", "Kha dari ujung tenggorokan, bunyinya kering tanpa getar. Ghain dari tempat yang sama, bersuara dan bergetar."],
+        ["ع ء", "‘Ain dari tengah tenggorokan dan mengalir. Hamzah dari pangkal tenggorokan dan tertahan."],
+        ["ق ك", "Qaf dari pangkal lidah paling belakang, tebal. Kaf sedikit lebih ke depan, tipis."],
+        ["ن ل ر", "Nun: ujung lidah di gusi atas, disertai dengung. Lam: ujung pinggir lidah. Ra: ujung lidah agak ke punggung dengan getar ringan."]
+    ].forEach(function (p) {
+        const k = buat("div", "pasang");
+        const ar = buat("span", "arab", p[0]);
+        ar.lang = "ar";
+        k.appendChild(ar);
+        k.appendChild(buat("span", "", p[1]));
+        isi.appendChild(k);
+    });
+
+    isi.appendChild(buat("h2", "", "Tabel Ringkas 17 Makhraj"));
+    const tb = buat("div", "tabel");
+    tb.innerHTML = '<table><thead><tr><th>Daerah</th><th>Makhraj</th><th>Huruf</th></tr></thead><tbody>' +
+        '<tr><td>Rongga mulut</td><td>1</td><td class="arab" lang="ar">ا و ي (mad)</td></tr>' +
+        '<tr><td>Tenggorokan</td><td>3</td><td class="arab" lang="ar">ء ه ، ع ح ، غ خ</td></tr>' +
+        '<tr><td>Lidah</td><td>10</td><td class="arab" lang="ar">ق ، ك ، ج ش ي ، ض ، ل ، ن ، ر ، ط د ت ، ص س ز ، ظ ذ ث</td></tr>' +
+        '<tr><td>Bibir</td><td>2</td><td class="arab" lang="ar">ف ، و ب م</td></tr>' +
+        '<tr><td>Pangkal hidung</td><td>1</td><td>Ghunnah (dengung)</td></tr>' +
+        '</tbody></table>';
+    isi.appendChild(tb);
+
+    isi.appendChild(buat("h2", "", "Ringkasan"));
+    isi.appendChild(buat("div", "info", "Terdapat 5 daerah utama (rongga mulut, tenggorokan, lidah, bibir, dan pangkal hidung) dengan total 17 makhraj untuk seluruh huruf hijaiyah, termasuk hamzah. Wau dan ya muncul di dua tempat karena berfungsi sebagai huruf mad sekaligus huruf biasa."));
+
+    const SOAL = [
+        ["Huruf ف keluar dari mana?", ["Dua bibir", "Ujung gigi seri atas dan bibir bawah", "Ujung lidah", "Tengah tenggorokan"], 1],
+        ["Huruf ع dan ح keluar dari bagian mana?", ["Pangkal tenggorokan", "Tengah tenggorokan", "Ujung tenggorokan", "Tengah lidah"], 1],
+        ["Huruf mad (alif, wau, ya) keluar dari mana?", ["Rongga mulut dan tenggorokan", "Dua bibir", "Pangkal hidung", "Tengah lidah"], 0],
+        ["Berapa jumlah seluruh makhraj huruf?", ["5", "10", "15", "17"], 3],
+        ["Huruf ض keluar dari mana?", ["Pinggir lidah dan geraham atas", "Ujung lidah dan gigi seri atas", "Tengah lidah", "Dua bibir"], 0],
+        ["Huruf ب م و keluar dari mana?", ["Tenggorokan", "Dua bibir", "Ujung lidah", "Rongga mulut"], 1],
+        ["Huruf ل keluar dari mana?", ["Ujung pinggir lidah dan gusi atas", "Pangkal lidah", "Tengah tenggorokan", "Dua bibir"], 0],
+        ["Huruf ظ ذ ث keluar dari mana?", ["Ujung lidah dan ujung gigi seri atas", "Pinggir lidah", "Pangkal lidah", "Pangkal tenggorokan"], 0],
+        ["Huruf ق dan ك keluar dari bagian mana?", ["Ujung lidah", "Pangkal lidah", "Dua bibir", "Ujung tenggorokan"], 1],
+        ["Huruf apa saja yang termasuk huruf isti’la (tebal)?", ["خ ص ض غ ط ق ظ", "ب ت ث ج ح", "ي ن م و", "ا ء ه ع"], 0]
+    ];
+    isi.appendChild(buat("h2", "", "Latihan"));
+    isi.appendChild(buat("p", "ket", "Pilih jawaban yang benar. Hasilnya langsung diperiksa."));
+    (function () {
+        let benar = 0, dijawab = 0;
+        const skor = buat("p", "skor", "Skor: 0 dari " + SOAL.length);
+        SOAL.forEach(function (q, i) {
+            const k = buat("div", "info");
+            const jud = buat("strong", "", (i + 1) + ". " + q[0]);
+            k.appendChild(jud);
+            const ops = buat("div", "opsi");
+            q[1].forEach(function (o, j) {
+                const b = buat("button", "pilih", o);
+                b.type = "button";
+                b.addEventListener("click", function () {
+                    if (k.dataset.sudah) return;
+                    k.dataset.sudah = "1";
+                    dijawab++;
+                    const ok = j === q[2];
+                    if (ok) benar++;
+                    b.classList.add(ok ? "benar" : "salah");
+                    if (!ok) ops.children[q[2]].classList.add("benar");
+                    skor.textContent = "Skor: " + benar + " dari " + SOAL.length + (dijawab === SOAL.length ? ". Selesai, barakallahu fiik!" : "");
+                });
+                ops.appendChild(b);
+            });
+            k.appendChild(ops);
+            isi.appendChild(k);
+        });
+        isi.appendChild(skor);
+    })();
+
+    document.getElementById("d-tutup").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+    /* Tema (berbagi dengan halaman lain) */
+    function baca(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    let tema = baca("quran:tema");
+    if (tema === "terang" || tema === "gelap") document.documentElement.setAttribute("data-tema", tema); else tema = "";
+    document.getElementById("btn-tema").addEventListener("click", function () {
+        const gelap = tema ? tema === "gelap" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        tema = gelap ? "terang" : "gelap";
+        document.documentElement.setAttribute("data-tema", tema);
+        try { localStorage.setItem("quran:tema", tema); } catch (e) {}
+    });
+})();
+</script>
+</body>
+</html>

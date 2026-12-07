@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesi Target | Nūra Qur`an</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root { --aksen:#2f8f5b; --arab:"Amiri Quran","Scheherazade New","Traditional Arabic","Noto Naskh Arabic",serif; --emas:#b08d3c; }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; padding-bottom:48px; font-family:Arial,sans-serif; color:#1b2e25; line-height:1.6;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--aksen) 16%,#fff) 0,#f6f1e3 340px,#fbf1e2 100%); }
+.atas { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:12px 18px; background:var(--aksen); color:#fff; font-weight:700; }
+.atas a { color:#fff; text-decoration:none; }
+main { max-width:760px; margin:0 auto; padding:18px 16px; }
+h1 { margin:6px 0 2px; font-size:24px; color:color-mix(in srgb,var(--aksen) 75%,#000); }
+.sub { margin:0 0 12px; font-weight:700; }
+.kartu { margin-top:12px; padding:16px; border-radius:16px; background:#fff; border:1px solid #e8e5dc; border-left:6px solid var(--aksen); }
+.langkah ol { margin:6px 0 0; padding-left:20px; }
+.kontrol { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.kontrol label { font-size:14px; font-weight:700; }
+select { padding:8px; border:1px solid #d9d2bd; border-radius:8px; font:inherit; background:#fff; }
+.btn { border:2px solid var(--aksen); border-radius:12px; padding:10px 14px; background:var(--aksen); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sek { background:#fff; color:var(--aksen); }
+.btn[aria-pressed="true"] { background:color-mix(in srgb,var(--aksen) 18%,#fff); color:#1b2e25; }
+.btn:disabled { opacity:.5; cursor:not-allowed; }
+.btn.kecil { padding:6px 12px; border-radius:10px; }
+.bar { height:10px; border-radius:99px; background:#e9e4d3; overflow:hidden; margin-top:8px; }
+.bar > div { height:100%; width:0; background:var(--aksen); transition:width .4s; }
+#ulangan { font-weight:700; color:var(--aksen); min-height:24px; }
+
+.ayat { margin-top:12px; padding:16px; border-radius:16px; background:#fff; border:1px solid #e8e5dc; transition:.2s; }
+.ayat.aktif { border-color:var(--aksen); box-shadow:0 6px 18px color-mix(in srgb,var(--aksen) 30%,transparent); }
+.ayat-kepala { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:700; color:color-mix(in srgb,var(--aksen) 75%,#000); }
+.arab { direction:rtl; text-align:right; font-family:var(--arab); font-size:30px; line-height:2.4; margin:6px 0; }
+.arti { margin:0 0 10px; color:#555; }
+.tanpa-arti .arti { display:none; }
+.uji .ayat .arab { filter:blur(9px); cursor:pointer; }
+.uji .ayat .arab.buka { filter:none; }
+
+.chips { display:flex; gap:6px; overflow-x:auto; padding:4px 0 8px; }
+.chip { flex:none; min-width:42px; padding:6px 8px; border:1px solid #d9d2bd; border-radius:10px; background:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.chip.sudah { background:color-mix(in srgb,var(--aksen) 22%,#fff); }
+.chip.kini { outline:3px solid var(--aksen); }
+.chip.tanda::after { content:" 📌"; }
+.mushaf { margin-top:8px; padding:20px 16px; min-height:360px; border-radius:16px; background:#fffdf7; border:1px solid #e8e5dc; }
+.mushaf .arab { text-align:justify; text-align-last:center; font-size:28px; line-height:2.6; }
+.judul-surah { margin:8px 0; padding:8px; text-align:center; border-top:2px solid var(--emas); border-bottom:2px solid var(--emas); font-family:var(--arab); font-size:26px; }
+.bismillah { text-align:center; direction:rtl; font-family:var(--arab); font-size:28px; line-height:2.2; }
+.teks-ayat { border-radius:6px; }
+.teks-ayat.aktif { background:color-mix(in srgb,var(--aksen) 22%,transparent); }
+.teks-ayat.bertanda { background:#fff1c2; box-shadow:0 0 0 2px var(--emas); }
+.nomor-ayat { display:inline-flex; align-items:center; justify-content:center; min-width:1.7em; height:1.7em; margin:0 .25em; padding:0 .15em; border:1.5px solid var(--emas); border-radius:50%; background:transparent; color:var(--emas); font:700 .5em Arial,sans-serif; vertical-align:middle; cursor:pointer; }
+.nomor-ayat.bertanda { background:var(--emas); color:#fff; }
+.nav { display:flex; justify-content:space-between; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.selesai { margin-top:16px; text-align:center; }
+.selesai .btn { width:100%; padding:14px; font-size:17px; }
+.sukses { padding:14px; border-radius:14px; background:#e5f6ea; color:#1c6a3a; font-weight:700; text-align:center; }
+.status { text-align:center; padding:40px 10px; color:#66705f; }
+</style>
+</head>
+<body>
+<header class="atas"><a href="index.html">← Nūra Qur`an</a><span id="judul-mode"></span></header>
+<main id="app"><p class="status">Memuat...</p></main>
+
+<script>
+(function () {
+    const $ = function (id) { return document.getElementById(id); };
+    const app = $("app");
+    let K = new URLSearchParams(location.search).get("t");
+    if (["hafalan", "murajaah", "khataman"].indexOf(K) === -1) K = "hafalan";
+    const WARNA = { hafalan: "#1f6b4f", murajaah: "#a8842f", khataman: "#17545e" };
+    const JUDUL = { hafalan: "Sesi Hafalan", murajaah: "Sesi Muraja’ah", khataman: "Sesi Khataman" };
+    document.documentElement.style.setProperty("--aksen", WARNA[K]);
+    $("judul-mode").textContent = JUDUL[K];
+    document.title = JUDUL[K] + " | Nūra Qur`an";
+
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function baca(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+    function tulis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    async function json(url) { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
+    function bersih(a) {
+        return a.numberInSurah === 1 && a.surah.number !== 1 && a.surah.number !== 9 ? a.text.split(" ").slice(4).join(" ") : a.text;
+    }
+
+    /* ----- Data target (sama dengan beranda) ----- */
+    function tgl(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function hariIni() { return tgl(new Date()); }
+    function kemarin() { const d = new Date(); d.setDate(d.getDate() - 1); return tgl(d); }
+    function dasar() { return { pos: 0, siklus: 0, streak: 0, terakhir: "", sebelum: null }; }
+    const T = { hafalan: dasar(), murajaah: dasar(), khataman: dasar() };
+    const simpanan = baca("target:v1", null);
+    if (simpanan) Object.keys(T).forEach(function (k) { if (simpanan[k]) T[k] = Object.assign(dasar(), simpanan[k]); });
+    function selesai() { return T[K].terakhir === hariIni(); }
+    function posTarget() { return selesai() && T[K].sebelum ? T[K].sebelum.pos : T[K].pos; }
+    function selesaikan() {
+        const t = T[K];
+        if (selesai()) return;
+        t.sebelum = { pos: t.pos, siklus: t.siklus, streak: t.streak, terakhir: t.terakhir };
+        t.streak = t.terakhir === kemarin() ? t.streak + 1 : 1;
+        t.terakhir = hariIni();
+        if (K === "hafalan") t.pos = Math.min(6236, t.pos + 10);
+        else { t.pos++; if (t.pos >= 30) { t.pos = 0; t.siklus++; } }
+        tulis("target:v1", T);
+    }
+    function areaSelesai(cek) {
+        const w = $("area-selesai");
+        if (selesai()) {
+            w.innerHTML = '<div class="sukses">✓ Target hari ini sudah selesai. Barakallahu fiik!</div><div class="nav" style="justify-content:center"><a class="btn sek" style="text-decoration:none" href="index.html">Kembali ke beranda</a></div>';
+            return;
+        }
+        w.innerHTML = '<button class="btn" id="btn-selesai" type="button">✓ Selesaikan target hari ini</button>';
+        $("btn-selesai").addEventListener("click", function () {
+            const peringatan = cek();
+            if (peringatan && !confirm(peringatan)) return;
+            selesaikan();
+            areaSelesai(cek);
+            window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        });
+    }
+
+    /* ----- Audio ----- */
+    const AUDIO = "https://cdn.islamic.network/quran/audio/";
+    const QARI = [
+        { id: "ar.alafasy", nama: "Mishary Alafasy", b: 128 }, { id: "ar.abdulbasitmurattal", nama: "Abdul Basit (murattal)", b: 192 },
+        { id: "ar.abdurrahmaansudais", nama: "Abdurrahman As-Sudais", b: 192 }, { id: "ar.saoodshuraym", nama: "Saud Asy-Syuraim", b: 64 },
+        { id: "ar.mahermuaiqly", nama: "Maher Al-Muaiqly", b: 128 }, { id: "ar.husary", nama: "Mahmoud Al-Hussary", b: 128 },
+        { id: "ar.minshawi", nama: "Muhammad Al-Minshawi", b: 128 }, { id: "ar.hudhaify", nama: "Ali Al-Hudhaify", b: 128 },
+        { id: "ar.shaatree", nama: "Abu Bakr Asy-Syatiri", b: 128 }, { id: "ar.ahmedajamy", nama: "Ahmad Al-Ajmi", b: 128 },
+        { id: "ar.muhammadayyoub", nama: "Muhammad Ayyub", b: 128 }, { id: "ar.muhammadjibreel", nama: "Muhammad Jibril", b: 128 }
+    ];
+    let qariId = "ar.alafasy";
+    try { qariId = localStorage.getItem("quran:qari") || qariId; } catch (e) {}
+    if (!QARI.some(function (q) { return q.id === qariId; })) qariId = "ar.alafasy";
+    let kecepatan = 1, ulang = 1, antre = [], li = -1, rep = 0, coba = 0;
+    const audio = new Audio();
+
+    function urlAudio(n, c) {
+        const q = QARI.filter(function (x) { return x.id === qariId; })[0];
+        const bit = [q.b, 128, 64, 192].filter(function (v, i, a) { return a.indexOf(v) === i; });
+        return bit[c] === undefined ? null : AUDIO + bit[c] + "/" + q.id + "/" + n + ".mp3";
+    }
+    function sorot(n) {
+        document.querySelectorAll("[data-n]").forEach(function (e) { e.classList.toggle("aktif", +e.dataset.n === n); });
+        const l = $("ulangan");
+        if (l) l.textContent = n ? "Ulangan " + (rep + 1) + " dari " + ulang : "";
+        if (n) { const e = document.querySelector('[data-n="' + n + '"]'); if (e) e.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    }
+    function perbaruiTombol() { const b = $("btn-putar"); if (b) b.textContent = li >= 0 ? "⏹ Berhenti" : b.dataset.teks; }
+    function putarAyat() {
+        const a = antre[li];
+        if (!a) { berhenti(); return; }
+        coba = 0;
+        audio.src = urlAudio(a.number, 0);
+        audio.playbackRate = kecepatan;
+        audio.play().catch(function () {});
+        sorot(a.number);
+        perbaruiTombol();
+    }
+    function mulai(daftar, jumlahUlang) { antre = daftar; li = 0; rep = 0; ulang = jumlahUlang; putarAyat(); }
+    function berhenti() { audio.pause(); li = -1; sorot(0); perbaruiTombol(); }
+    audio.addEventListener("ended", function () {
+        rep++;
+        if (rep < ulang) { audio.currentTime = 0; audio.play().catch(function () {}); sorot(antre[li].number); return; }
+        li++; rep = 0;
+        if (li < antre.length) putarAyat(); else berhenti();
+    });
+    audio.addEventListener("error", function () {
+        if (li < 0) return;
+        const u = urlAudio(antre[li].number, ++coba);
+        if (u) { audio.src = u; audio.play().catch(function () {}); }
+        else { const l = $("ulangan"); if (l) l.textContent = "Audio tidak dapat dimuat. Coba qari lain."; li = -1; perbaruiTombol(); }
+    });
+    function opsiQari() { return QARI.map(function (q) { return '<option value="' + q.id + '"' + (q.id === qariId ? " selected" : "") + ">" + q.nama + "</option>"; }).join(""); }
+    function pasangQari() {
+        $("pilih-qari").addEventListener("change", function () {
+            qariId = $("pilih-qari").value;
+            try { localStorage.setItem("quran:qari", qariId); } catch (e) {}
+            if (li >= 0) putarAyat();
+        });
+    }
+
+    /* ----- Sesi hafalan ----- */
+    async function sesiHafalan() {
+        const awal = posTarget() + 1;
+        if (awal > 6236) { app.innerHTML = '<div class="kartu">Hafalan 30 juz selesai, Alhamdulillah.</div>'; return; }
+        const akhir = Math.min(6236, awal + 9);
+        let ayat;
+        try {
+            const nomor = [];
+            for (let n = awal; n <= akhir; n++) nomor.push(n);
+            const hasil = await Promise.all(nomor.map(function (n) { return json("https://api.alquran.cloud/v1/ayah/" + n + "/editions/quran-uthmani,id.indonesian"); }));
+            ayat = hasil.map(function (h) { const a = h.data[0]; return { number: a.number, no: a.numberInSurah, surah: a.surah, arab: bersih(a), arti: h.data[1].text }; });
+        } catch (e) {
+            app.innerHTML = '<div class="status"><p>Ayat belum dapat dimuat. Periksa koneksi internet.</p><button class="btn" onclick="location.reload()">Coba lagi</button></div>';
+            return;
+        }
+        const f = ayat[0], l = ayat[ayat.length - 1];
+        const label = f.surah.number === l.surah.number ? f.surah.englishName + " ayat " + f.no + "–" + l.no : f.surah.englishName + " " + f.no + " sampai " + l.surah.englishName + " " + l.no;
+        const kunciHafal = "target:hafal:" + hariIni();
+        const hafal = baca(kunciHafal, []);
+
+        app.innerHTML =
+            '<h1>🌱 Hafalan hari ini</h1><p class="sub">' + esc(label) + " (" + ayat.length + ' ayat)</p>' +
+            '<div class="kartu langkah"><b>Cara menghafal:</b><ol><li>Dengarkan bacaan ayat.</li><li>Tirukan bersama audio, ulangi sampai lancar.</li><li>Nyalakan “Uji hafalan” untuk menutup teks, lalu baca dari ingatan.</li><li>Centang “Hafal”, lalu selesaikan target.</li></ol></div>' +
+            '<div class="kartu"><div class="kontrol"><label>Qari <select id="pilih-qari">' + opsiQari() + '</select></label>' +
+            '<label>Kecepatan <select id="pilih-kec"><option value="0.75">0,75x</option><option value="1" selected>1x</option></select></label>' +
+            '<label>Ulangi tiap ayat <select id="pilih-ulang"><option>1</option><option selected>3</option><option>5</option><option>10</option></select>x</label></div>' +
+            '<div class="kontrol" style="margin-top:10px"><button class="btn" id="btn-putar" data-teks="▶ Putar semua ayat" type="button">▶ Putar semua ayat</button>' +
+            '<button class="btn sek" id="btn-uji" aria-pressed="false" type="button">🙈 Uji hafalan</button>' +
+            '<button class="btn sek" id="btn-arti" aria-pressed="true" type="button">Terjemah</button></div>' +
+            '<p id="ulangan"></p><div class="bar"><div id="bar-hafal"></div></div><p class="sub" id="teks-hafal" style="margin-top:6px"></p></div>' +
+            '<div id="daftar-ayat">' + ayat.map(function (a, i) {
+                return '<article class="ayat" data-n="' + a.number + '"><div class="ayat-kepala"><span>' + esc(a.surah.englishName) + " : " + a.no + '</span>' +
+                    '<label><input type="checkbox" data-hafal="' + a.number + '"' + (hafal.indexOf(a.number) !== -1 ? " checked" : "") + '> Hafal</label></div>' +
+                    '<p class="arab" lang="ar">' + esc(a.arab) + '</p><p class="arti">' + esc(a.arti) + '</p>' +
+                    '<button class="btn kecil" data-dengar="' + i + '" type="button">▶ Dengar</button></article>';
+            }).join("") + '</div><div class="selesai" id="area-selesai"></div>';
+
+        function progres() {
+            const n = document.querySelectorAll("[data-hafal]:checked").length;
+            $("bar-hafal").style.width = (n / ayat.length * 100) + "%";
+            $("teks-hafal").textContent = "Hafal " + n + " dari " + ayat.length + " ayat";
+            return n;
+        }
+        progres();
+        pasangQari();
+        $("pilih-kec").addEventListener("change", function () { kecepatan = parseFloat($("pilih-kec").value); audio.playbackRate = kecepatan; });
+        $("pilih-ulang").addEventListener("change", function () { ulang = parseInt($("pilih-ulang").value, 10); });
+        $("btn-putar").addEventListener("click", function () { if (li >= 0) berhenti(); else mulai(ayat, parseInt($("pilih-ulang").value, 10)); });
+        $("btn-uji").addEventListener("click", function () {
+            const aktif = document.body.classList.toggle("uji");
+            $("btn-uji").setAttribute("aria-pressed", aktif);
+            document.querySelectorAll(".arab.buka").forEach(function (e) { e.classList.remove("buka"); });
+        });
+        $("btn-arti").addEventListener("click", function () {
+            const tampil = document.body.classList.toggle("tanpa-arti") === false;
+            $("btn-arti").setAttribute("aria-pressed", tampil);
+        });
+        $("daftar-ayat").addEventListener("click", function (e) {
+            const d = e.target.closest("[data-dengar]");
+            if (d) { mulai([ayat[+d.dataset.dengar]], parseInt($("pilih-ulang").value, 10)); return; }
+            const ar = e.target.closest(".arab");
+            if (ar && document.body.classList.contains("uji")) ar.classList.toggle("buka");
+        });
+        $("daftar-ayat").addEventListener("change", function (e) {
+            if (!e.target.matches("[data-hafal]")) return;
+            const semua = [];
+            document.querySelectorAll("[data-hafal]:checked").forEach(function (c) { semua.push(+c.dataset.hafal); });
+            tulis(kunciHafal, semua);
+            progres();
+        });
+        areaSelesai(function () { const n = progres(); return n < ayat.length ? "Baru " + n + " dari " + ayat.length + " ayat yang dicentang hafal. Tetap tandai selesai?" : ""; });
+    }
+
+    /* ----- Sesi muraja'ah dan khataman ----- */
+    function awalHal(j) { return j === 1 ? 1 : 2 + 20 * (j - 1); }
+    function akhirHal(j) { return j === 30 ? 604 : awalHal(j + 1) - 1; }
+
+    function sesiJuz() {
+        const juz = posTarget() + 1, awal = awalHal(juz), akhir = akhirHal(juz);
+        const kunci = "target:penanda:" + K;
+        let tanda = baca(kunci, null);
+        if (tanda && tanda.juz !== juz) tanda = null;
+        let hal = tanda ? tanda.halaman : awal;
+        let ayatHal = [];
+        const cache = {};
+        const ikon = K === "murajaah" ? "🔁" : "📖";
+
+        app.innerHTML =
+            "<h1>" + ikon + " " + (K === "murajaah" ? "Muraja’ah" : "Khataman") + " hari ini: Juz " + juz + '</h1><p class="sub">Halaman ' + awal + " sampai " + akhir + ' (' + (akhir - awal + 1) + ' halaman)</p>' +
+            '<div class="kartu"><div id="ringkas"></div><div class="bar"><div id="bar-juz"></div></div>' +
+            '<p style="margin:8px 0 0;font-size:14px">Ketuk <b>nomor ayat</b> (lingkaran emas) untuk memasang penanda 📌 sampai mana bacaan Anda.</p></div>' +
+            '<div class="chips" id="chips"></div>' +
+            '<div class="kontrol"><label>Qari <select id="pilih-qari">' + opsiQari() + '</select></label>' +
+            '<button class="btn sek" id="btn-putar" data-teks="▶ Dengarkan halaman" type="button">▶ Dengarkan halaman</button>' +
+            '<button class="btn sek" id="btn-ke-tanda" type="button">📌 Ke penanda</button></div><p id="ulangan"></p>' +
+            '<div class="mushaf" id="mushaf"></div>' +
+            '<div class="nav"><button class="btn sek" id="btn-sebelum" type="button">← Sebelumnya</button><button class="btn sek" id="btn-akhir-hal" type="button">📌 Tandai akhir halaman ini</button><button class="btn sek" id="btn-sesudah" type="button">Berikutnya →</button></div>' +
+            '<div class="selesai" id="area-selesai"></div>';
+
+        function ringkasan() {
+            const n = tanda ? tanda.halaman - awal + 1 : 0;
+            $("bar-juz").style.width = (n / (akhir - awal + 1) * 100) + "%";
+            $("ringkas").innerHTML = tanda
+                ? "📌 <b>Penanda:</b> halaman " + tanda.halaman + ", " + esc(tanda.label) + " (" + n + " dari " + (akhir - awal + 1) + " halaman)"
+                : "Belum ada penanda. Anda akan mulai dari halaman " + awal + ".";
+            let h = "";
+            for (let p = awal; p <= akhir; p++) {
+                h += '<button class="chip' + (tanda && p < tanda.halaman ? " sudah" : "") + (p === hal ? " kini" : "") + (tanda && p === tanda.halaman ? " tanda" : "") + '" data-hal="' + p + '" type="button">' + p + "</button>";
+            }
+            $("chips").innerHTML = h;
+            const kini = document.querySelector(".chip.kini");
+            if (kini) kini.scrollIntoView({ inline: "center", block: "nearest" });
+        }
+
+        function pasangTanda(a) {
+            tanda = { juz: juz, halaman: hal, ayat: a.number, label: a.surah.englishName + " ayat " + a.numberInSurah };
+            tulis(kunci, tanda);
+            ringkasan();
+            document.querySelectorAll("[data-n]").forEach(function (e) { e.classList.toggle("bertanda", +e.dataset.n === a.number); });
+            document.querySelectorAll("[data-no]").forEach(function (e) { e.classList.toggle("bertanda", +e.dataset.no === a.number); });
+        }
+
+        function gambar(ayahs) {
+            const m = $("mushaf");
+            m.innerHTML = "";
+            let alir = null;
+            ayahs.forEach(function (a) {
+                if (a.numberInSurah === 1) {
+                    alir = null;
+                    const j = document.createElement("div");
+                    j.className = "judul-surah";
+                    j.textContent = a.surah.name;
+                    m.appendChild(j);
+                    if (a.surah.number !== 1 && a.surah.number !== 9) {
+                        const b = document.createElement("div");
+                        b.className = "bismillah";
+                        b.textContent = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+                        m.appendChild(b);
+                    }
+                }
+                if (!alir) { alir = document.createElement("p"); alir.className = "arab"; alir.lang = "ar"; m.appendChild(alir); }
+                const bertanda = tanda && tanda.ayat === a.number;
+                const s = document.createElement("span");
+                s.className = "teks-ayat" + (bertanda ? " bertanda" : "");
+                s.dataset.n = a.number;
+                s.textContent = bersih(a) + " ";
+                const nb = document.createElement("button");
+                nb.type = "button";
+                nb.className = "nomor-ayat" + (bertanda ? " bertanda" : "");
+                nb.dataset.no = a.number;
+                nb.textContent = String(a.numberInSurah).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+                nb.setAttribute("aria-label", "Pasang penanda di ayat " + a.numberInSurah);
+                nb.addEventListener("click", function () { pasangTanda(a); });
+                alir.appendChild(s);
+                alir.appendChild(nb);
+                alir.appendChild(document.createTextNode(" "));
+            });
+        }
+
+        async function muat(n, gulir) {
+            hal = Math.min(akhir, Math.max(awal, n));
+            berhenti();
+            ringkasan();
+            $("btn-sebelum").disabled = hal <= awal;
+            $("btn-sesudah").disabled = hal >= akhir;
+            $("mushaf").innerHTML = '<p class="status">Memuat halaman ' + hal + "...</p>";
+            try {
+                if (!cache[hal]) cache[hal] = (await json("https://api.alquran.cloud/v1/page/" + hal + "/quran-uthmani")).data.ayahs;
+                ayatHal = cache[hal];
+                gambar(ayatHal);
+                if (gulir && tanda && tanda.halaman === hal) {
+                    const e = document.querySelector('[data-n="' + tanda.ayat + '"]');
+                    if (e) e.scrollIntoView({ block: "center" });
+                } else window.scrollTo({ top: 0 });
+            } catch (e) {
+                $("mushaf").innerHTML = '<div class="status"><p>Halaman belum dapat dimuat. Periksa koneksi internet.</p><button class="btn" id="ulang-muat" type="button">Coba lagi</button></div>';
+                $("ulang-muat").addEventListener("click", function () { muat(hal); });
+            }
+        }
+
+        pasangQari();
+        $("chips").addEventListener("click", function (e) { const c = e.target.closest("[data-hal]"); if (c) muat(+c.dataset.hal); });
+        $("btn-sebelum").addEventListener("click", function () { muat(hal - 1); });
+        $("btn-sesudah").addEventListener("click", function () { muat(hal + 1); });
+        $("btn-ke-tanda").addEventListener("click", function () { if (tanda) muat(tanda.halaman, true); else $("ringkas").textContent = "Belum ada penanda. Ketuk nomor ayat untuk memasangnya."; });
+        $("btn-akhir-hal").addEventListener("click", function () { if (ayatHal.length) pasangTanda(ayatHal[ayatHal.length - 1]); });
+        $("btn-putar").addEventListener("click", function () { if (li >= 0) berhenti(); else if (ayatHal.length) mulai(ayatHal, 1); });
+        areaSelesai(function () { return !tanda || tanda.halaman < akhir ? "Penanda belum sampai halaman terakhir juz ini (halaman " + akhir + "). Tetap tandai selesai?" : ""; });
+        muat(hal, true);
+    }
+
+    if (K === "hafalan") sesiHafalan(); else sesiJuz();
+})();
+</script>
+</body>
+</html>

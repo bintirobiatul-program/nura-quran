@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f4a36">
+<title>Ilmu Tajwid | Nūra Qur`an</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --latar:#f6f1e3; --kertas:#fffcf3; --teks:#1b2e25; --lembut:#5c685f; --hijau:#0f4a36; --emas:#b08d3c; --garis:#e2d8ba;
+  --font-ui:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; --font-arab:"Amiri Quran","Scheherazade New","Traditional Arabic","Noto Naskh Arabic",serif; }
+:root[data-tema="gelap"] { --latar:#07201a; --kertas:#0e2d23; --teks:#eee6d0; --lembut:#a5b4a4; --hijau:#86c9a6; --emas:#d9b86c; --garis:#24473a; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="terang"]) { --latar:#07201a; --kertas:#0e2d23; --teks:#eee6d0; --lembut:#a5b4a4; --hijau:#86c9a6; --emas:#d9b86c; --garis:#24473a; } }
+* { box-sizing: border-box; }
+html { color-scheme: light dark; scroll-padding-top: 130px; }
+:root[data-tema="terang"] { color-scheme: light; } :root[data-tema="gelap"] { color-scheme: dark; }
+body { margin:0; background:var(--latar); color:var(--teks); font-family:var(--font-ui); line-height:1.6; padding-bottom:env(safe-area-inset-bottom,0px); }
+a { color:var(--hijau); text-decoration:none; font-weight:700; }
+:focus-visible { outline:3px solid var(--emas); outline-offset:2px; }
+.header { position:sticky; top:0; z-index:10; background:var(--latar); border-bottom:1px solid var(--garis); padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px; }
+.baris { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.btn { height:40px; padding:0 12px; border:1px solid var(--garis); border-radius:8px; background:var(--kertas); color:var(--teks); font:inherit; font-weight:700; cursor:pointer; }
+.chips { display:flex; gap:6px; overflow-x:auto; padding-top:10px; }
+.chips a { flex:none; padding:6px 12px; border:1px solid var(--garis); border-radius:999px; background:var(--kertas); font-size:.9rem; }
+main { max-width:760px; margin:0 auto; padding:20px 20px 48px; }
+h1 { text-align:center; margin:6px 0 4px; font-size:1.6rem; }
+.sub { text-align:center; color:var(--lembut); margin:0 0 8px; }
+h2 { margin:32px 0 4px; padding-bottom:6px; border-bottom:2px solid var(--emas); color:var(--hijau); font-size:1.3rem; }
+.intro { margin:6px 0 0; color:var(--lembut); }
+.aturan { margin-top:14px; padding:16px 18px; background:var(--kertas); border:1px solid var(--garis); border-radius:12px; }
+.aturan h3 { margin:0 0 4px; font-size:1.1rem; }
+.aturan p { margin:4px 0; }
+.arab { font-family:var(--font-arab); direction:rtl; }
+.huruf .arab { font-size:1.5rem; letter-spacing:.15em; color:var(--emas); }
+.contoh { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+.contoh div { flex:1 1 160px; padding:8px 12px; border:1px dashed var(--garis); border-radius:8px; text-align:center; }
+.contoh .arab { display:block; font-size:1.7rem; line-height:2; }
+.contoh small { color:var(--lembut); }
+.catatan { margin-top:32px; padding:14px 16px; border-left:4px solid var(--emas); background:var(--kertas); color:var(--lembut); border-radius:6px; }
+@media (max-width:600px) { .header { padding-left:14px; padding-right:14px; } main { padding:16px 12px 40px; } }
+.metode { margin:14px 0 0; padding:12px 16px; background:var(--kertas); border:1px solid var(--garis); border-radius:10px; }
+.metode strong { color:var(--hijau); }
+.metode ol { margin:6px 0 0; padding-left:20px; }
+.sifat { margin-top:10px; padding:12px 14px; background:var(--kertas); border:1px solid var(--garis); border-radius:10px; }
+.sifat .arab { font-size:1.4rem; color:var(--emas); letter-spacing:.12em; }
+.opsi { display:grid; gap:8px; margin-top:10px; }
+.pilih { padding:10px 12px; border:1px solid var(--garis); border-radius:10px; background:var(--latar); color:var(--teks); font:inherit; text-align:left; cursor:pointer; }
+.pilih.benar { background:#1f7a4f; border-color:#1f7a4f; color:#fff; }
+.pilih.salah { background:#a33a3a; border-color:#a33a3a; color:#fff; }
+.skor { margin-top:14px; font-weight:700; color:var(--hijau); text-align:center; }
+</style>
+</head>
+<body>
+<header class="header">
+    <div class="baris">
+        <a href="index.html">← Nūra Qur`an</a>
+        <button class="btn" id="btn-tema" aria-label="Ganti tema terang atau gelap">Tema</button>
+    </div>
+    <nav class="chips" id="chips" aria-label="Daftar pokok bahasan"></nav>
+</header>
+
+<main>
+    <h1>Ilmu Tajwid</h1>
+    <p class="sub">Belajar tajwid bertahap, dari dasar sampai bacaan gharib.</p>
+    <div class="metode"><strong>Cara belajar yang efektif</strong>
+        <ol>
+            <li>Baca langsung, tanpa mengeja huruf satu per satu.</li>
+            <li>Ucapkan setiap huruf dari makhrajnya dengan jelas.</li>
+            <li>Perhatikan panjang pendek bacaan dan tanda bacanya.</li>
+            <li>Ulangi beberapa kali, dan minta guru menyimak bacaan Anda.</li>
+        </ol>
+    </div>
+    <div id="isi"></div>
+    <p class="catatan">Halaman ini adalah ringkasan untuk membantu belajar. Tajwid paling tepat dipelajari langsung dari guru yang bersanad (talaqqi). Jumlah harakat pada mad bisa berbeda sedikit menurut riwayat dan guru, jadi ikuti bacaan guru Anda.</p>
+</main>
+
+<script>
+(function () {
+    const DATA = [
+        { judul: "Hukum Nun Sukun dan Tanwin", intro: "Berlaku bila nun sukun (نْ) atau tanwin (ـً ـٍ ـٌ) bertemu salah satu huruf hijaiyah.", aturan: [
+            { nama: "Izhar Halqi", huruf: "ء ه ع ح غ خ", cara: "Dibaca jelas dan terang, tanpa dengung.", contoh: [["مَنْ آمَنَ", "nun sukun + alif"], ["عَلِيمٌ حَكِيمٌ", "tanwin + ha"]] },
+            { nama: "Idgham Bighunnah", huruf: "ي ن م و", cara: "Nun atau tanwin dilebur ke huruf sesudahnya dengan dengung sekitar 2 harakat.", contoh: [["مَنْ يَقُولُ", "nun sukun + ya"], ["يَوْمَئِذٍ نَاعِمَةٌ", "tanwin + nun"]] },
+            { nama: "Idgham Bilaghunnah", huruf: "ل ر", cara: "Nun atau tanwin dilebur ke huruf sesudahnya tanpa dengung.", contoh: [["مِنْ رَبِّهِمْ", "nun sukun + ra"], ["غَفُورٌ رَحِيمٌ", "tanwin + ra"]] },
+            { nama: "Iqlab", huruf: "ب", cara: "Nun atau tanwin diubah bunyinya menjadi mim yang samar dengan dengung, lalu kedua bibir dirapatkan ringan.", contoh: [["مِنْ بَعْدِ", "nun sukun + ba"], ["سَمِيعٌ بَصِيرٌ", "tanwin + ba"]] },
+            { nama: "Ikhfa Haqiqi", huruf: "ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك", cara: "Dibaca samar, di antara izhar dan idgham, dengan dengung sekitar 2 harakat.", contoh: [["مِنْ قَبْلُ", "nun sukun + qaf"], ["أَنْتُمْ", "nun sukun + ta"]] }
+        ]},
+        { judul: "Hukum Mim Sukun", intro: "Berlaku bila mim sukun (مْ) bertemu huruf sesudahnya.", aturan: [
+            { nama: "Ikhfa Syafawi", huruf: "ب", cara: "Mim sukun dibaca samar dengan dengung, bibir hampir menutup tanpa ditekan.", contoh: [["تَرْمِيهِمْ بِحِجَارَةٍ", "mim sukun + ba"]] },
+            { nama: "Idgham Mimi", huruf: "م", cara: "Mim sukun dilebur ke mim sesudahnya dengan dengung sekitar 2 harakat.", contoh: [["لَهُمْ مَا", "mim sukun + mim"]] },
+            { nama: "Izhar Syafawi", huruf: "Semua huruf selain م dan ب", cara: "Mim sukun dibaca jelas tanpa dengung.", contoh: [["هُمْ فِيهَا", "mim sukun + fa"]] }
+        ]},
+        { judul: "Ghunnah dan Alif Lam", intro: "Dengung pada nun dan mim, serta cara membaca alif lam (ال).", aturan: [
+            { nama: "Ghunnah Musyaddadah", huruf: "نّ مّ", cara: "Nun dan mim yang bertasydid dibaca dengan dengung sekitar 2 harakat.", contoh: [["إِنَّ", "nun tasydid"], ["ثُمَّ", "mim tasydid"]] },
+            { nama: "Alif Lam Qamariyah", huruf: "ا ب ج ح خ ع غ ف ق ك م و ه ي", cara: "Lam dibaca jelas.", contoh: [["الْقَمَرُ", ""], ["الْكِتَابُ", ""]] },
+            { nama: "Alif Lam Syamsiyah", huruf: "ت ث د ذ ر ز س ش ص ض ط ظ ل ن", cara: "Lam tidak dibaca, melebur ke huruf sesudahnya yang dibaca bertasydid.", contoh: [["الشَّمْسُ", ""], ["النَّاسِ", ""]] }
+        ]},
+        { judul: "Hukum Mad", intro: "Mad berarti memanjangkan suara. Panjangnya dihitung dalam harakat (ketukan).", aturan: [
+            { nama: "Mad Thabi’i", huruf: "ا و ي", cara: "2 harakat. Terjadi pada alif setelah fathah, wau sukun setelah dhammah, atau ya sukun setelah kasrah, tanpa bertemu hamzah atau sukun.", contoh: [["قَالَ", ""], ["يَقُولُ", ""], ["قِيلَ", ""]] },
+            { nama: "Mad Wajib Muttashil", huruf: "", cara: "4 sampai 5 harakat. Mad thabi’i bertemu hamzah dalam satu kata.", contoh: [["جَاءَ", ""], ["السَّمَاءِ", ""]] },
+            { nama: "Mad Jaiz Munfashil", huruf: "", cara: "Antara 2 sampai 5 harakat menurut riwayat dan guru. Mad thabi’i bertemu hamzah di kata berikutnya.", contoh: [["بِمَا أُنْزِلَ", ""], ["قُوا أَنْفُسَكُمْ", ""]] },
+            { nama: "Mad ‘Aridh Lissukun", huruf: "", cara: "2, 4, atau 6 harakat. Mad thabi’i yang diikuti huruf yang disukunkan karena berhenti (waqaf).", contoh: [["الْعَالَمِينَ", "saat berhenti"], ["الرَّحِيمِ", "saat berhenti"]] },
+            { nama: "Mad Lazim", huruf: "", cara: "6 harakat. Mad thabi’i bertemu huruf bertasydid atau sukun asli dalam satu kata.", contoh: [["الضَّالِّينَ", ""], ["الْحَاقَّةُ", ""]] }
+        ]},
+        { judul: "Qalqalah, Lam, dan Ra", intro: "Pantulan bunyi dan tebal tipisnya huruf tertentu.", aturan: [
+            { nama: "Qalqalah", huruf: "ق ط ب ج د", cara: "Huruf yang bersukun dibaca memantul. Qalqalah sughra: sukun asli di tengah kata, pantulan ringan. Qalqalah kubra: sukun karena berhenti di akhir kata, pantulan lebih kuat.", contoh: [["يَقْطَعُونَ", "sughra"], ["أَحَدٌ", "kubra, saat berhenti"]] },
+            { nama: "Lam pada Lafaz Allah", huruf: "", cara: "Dibaca tebal (tafkhim) bila didahului fathah atau dhammah, dan tipis (tarqiq) bila didahului kasrah.", contoh: [["قَالَ اللَّهُ", "tebal"], ["بِسْمِ اللَّهِ", "tipis"]] },
+            { nama: "Huruf Ra", huruf: "ر", cara: "Umumnya dibaca tebal bila berharakat fathah atau dhammah, dan tipis bila berharakat kasrah. Ada rincian lain pada ra yang bersukun, sebaiknya dipelajari bersama guru.", contoh: [["رَبِّ", "tebal"], ["رِجَالٌ", "tipis"]] }
+        ]}
+    ];
+
+    const AWAL = { judul: "Huruf Berharakat dan Tanda Baca", intro: "Dasar membaca: kenali bunyi tiap harakat, lalu baca langsung tanpa mengeja.", aturan: [
+        { nama: "Fathah", huruf: "", cara: "Garis miring kecil di atas huruf. Dibaca dengan bunyi “a”.", contoh: [["بَ تَ ثَ", "ba, ta, tsa"]] },
+        { nama: "Kasrah", huruf: "", cara: "Garis miring kecil di bawah huruf. Dibaca dengan bunyi “i”.", contoh: [["بِ تِ ثِ", "bi, ti, tsi"]] },
+        { nama: "Dhammah", huruf: "", cara: "Tanda seperti wau kecil di atas huruf. Dibaca dengan bunyi “u”.", contoh: [["بُ تُ ثُ", "bu, tu, tsu"]] },
+        { nama: "Sukun", huruf: "", cara: "Tanda bulat kecil di atas huruf. Huruf dibaca mati, tanpa bunyi vokal, dan langsung bersambung ke huruf sesudahnya.", contoh: [["أَبْ", "ab"], ["قُلْ", "qul"]] },
+        { nama: "Tasydid", huruf: "", cara: "Tanda yang menggandakan huruf. Dibaca dua kali: yang pertama mati, yang kedua hidup.", contoh: [["رَبَّ", "rabba"], ["إِنَّ", "inna"]] },
+        { nama: "Tanwin", huruf: "", cara: "Dua fathah, dua kasrah, atau dua dhammah di akhir kata. Dibaca “an”, “in”, “un”.", contoh: [["كِتَابًا", "an"], ["كِتَابٍ", "in"], ["كِتَابٌ", "un"]] }
+    ]};
+    const AKHIR = { judul: "Waqaf dan Bacaan Gharib", intro: "Waqaf berarti berhenti dan washal berarti melanjutkan bacaan. Gharib adalah bacaan yang tidak mengikuti kaidah umum, sehingga tempatnya harus dihafalkan. Cara membacanya sebaiknya dipelajari langsung dari guru.", aturan: [
+        { nama: "Tanda Waqaf", huruf: "م ط ج ز قلى صلى لا", cara: "م: wajib berhenti. ط: berhenti lebih baik. ج: boleh berhenti atau lanjut. ز: lanjut lebih baik. قلى: berhenti lebih utama. صلى: lanjut lebih utama. لا: jangan berhenti.", contoh: [] },
+        { nama: "Saktah", huruf: "", cara: "Berhenti sejenak tanpa mengambil napas, lalu melanjutkan bacaan. Pada riwayat Hafs ada 4 tempat.", contoh: [["عِوَجًا ۜ قَيِّمًا", "Al-Kahfi: 1-2"], ["مِنْ مَرْقَدِنَا ۜ هَٰذَا", "Yasin: 52"], ["مَنْ ۜ رَاقٍ", "Al-Qiyamah: 27"], ["بَلْ ۜ رَانَ", "Al-Muthaffifin: 14"]] },
+        { nama: "Imalah", huruf: "", cara: "Bunyi fathah pada ra dibaca condong ke bunyi “e”.", contoh: [["مَجْرَىٰهَا", "Hud: 41"]] },
+        { nama: "Isymam", huruf: "", cara: "Bibir disiapkan membentuk dhammah saat membaca nun yang diidghamkan, tanpa mengeluarkan suara.", contoh: [["تَأْمَنَّا", "Yusuf: 11"]] },
+        { nama: "Tashil", huruf: "", cara: "Hamzah kedua dibaca ringan, di antara hamzah dan alif.", contoh: [["ءَاعْجَمِيٌّ", "Fushshilat: 44"]] }
+    ]};
+    const PERTEMUAN = { judul: "Pertemuan Dua Huruf", intro: "Terjadi bila huruf bersukun bertemu huruf sesudahnya, baik dalam satu kata maupun antar kata.", aturan: [
+        { nama: "Idgham Mutamatsilain", huruf: "Dua huruf yang sama", cara: "Huruf pertama bersukun dan huruf kedua berharakat. Keduanya dilebur menjadi satu huruf bertasydid.", contoh: [["اضْرِبْ بِعَصَاكَ", "ba + ba"], ["رَبِحَتْ تِجَارَتُهُمْ", "ta + ta"]] },
+        { nama: "Idgham Mutajanisain", huruf: "Makhraj sama, sifat berbeda", cara: "Dua huruf yang satu tempat keluarnya tetapi berbeda sifatnya dilebur, dan huruf pertama tidak terdengar.", contoh: [["قَدْ تَبَيَّنَ", "dal + ta"], ["وَدَّتْ طَائِفَةٌ", "ta + tha"], ["إِذْ ظَلَمُوا", "dzal + zha"]] },
+        { nama: "Idgham Mutaqaribain", huruf: "Makhraj atau sifat berdekatan", cara: "Dua huruf yang makhraj atau sifatnya berdekatan dilebur. Contoh yang umum adalah lam dan qaf bertemu ra dan kaf.", contoh: [["قُلْ رَبِّ", "lam + ra"], ["بَلْ رَفَعَهُ", "lam + ra"], ["أَلَمْ نَخْلُقْكُمْ", "qaf + kaf"]] },
+        { nama: "Izhar Mutlaq", huruf: "ن + و atau ي", cara: "Nun sukun bertemu wau atau ya dalam satu kata dibaca jelas tanpa dengung.", contoh: [["دُنْيَا", "nun + ya"], ["بُنْيَانٌ", "nun + ya"], ["صِنْوَانٌ", "nun + wau"], ["قِنْوَانٌ", "nun + wau"]] }
+    ]};
+    const TEBAL = { judul: "Tebal dan Tipis (Tafkhim dan Tarqiq)", intro: "Tafkhim berarti dibaca tebal, tarqiq berarti dibaca tipis.", aturan: [
+        { nama: "Huruf Isti’la", huruf: "خ ص ض غ ط ق ظ", cara: "Selalu dibaca tebal, apa pun harakatnya. Paling tebal bila berfathah, lalu berdhammah, lalu berkasrah.", contoh: [["قَالَ", "fathah"], ["غُلِبَتِ", "dhammah"], ["صِرَاطَ", "kasrah"]] },
+        { nama: "Ra Dibaca Tebal", huruf: "ر", cara: "Tebal bila berfathah atau berdhammah. Tebal juga bila bersukun dan sebelumnya fathah atau dhammah, atau bersukun, sebelumnya kasrah, dan sesudahnya huruf isti’la.", contoh: [["رَبِّ", "fathah"], ["رُسُلٌ", "dhammah"], ["يَرْجِعُونَ", "sukun setelah fathah"], ["قِرْطَاسٍ", "sukun, diikuti huruf isti’la"]] },
+        { nama: "Ra Dibaca Tipis", huruf: "ر", cara: "Tipis bila berkasrah. Tipis juga bila bersukun, sebelumnya kasrah asli dan sesudahnya bukan huruf isti’la, atau saat waqaf setelah ya sukun.", contoh: [["رِجَالٌ", "kasrah"], ["فِرْعَوْنَ", "sukun setelah kasrah"], ["خَبِيرٌ", "waqaf setelah ya sukun"]] }
+    ]};
+    const MAD_FARI = { judul: "Mad Far’i Lainnya", intro: "Mad far’i adalah mad cabang yang terjadi karena adanya hamzah atau sukun.", aturan: [
+        { nama: "Mad Badal", huruf: "", cara: "2 harakat. Hamzah yang diikuti huruf mad dalam satu kata, dengan hamzah berada di depan huruf mad.", contoh: [["آمَنُوا", ""], ["أُوتُوا", ""], ["إِيمَانًا", ""]] },
+        { nama: "Mad ‘Iwadh", huruf: "", cara: "2 harakat. Tanwin fathah di akhir kata yang diwaqafkan dibaca seperti alif.", contoh: [["عَلِيمًا", "saat berhenti"], ["حَكِيمًا", "saat berhenti"]] },
+        { nama: "Mad Layyin", huruf: "", cara: "2, 4, atau 6 harakat. Wau atau ya sukun setelah fathah di akhir kata yang diwaqafkan.", contoh: [["خَوْفٍ", "saat berhenti"], ["قُرَيْشٍ", "saat berhenti"]] },
+        { nama: "Mad Shilah Qashirah", huruf: "", cara: "2 harakat. Ha dhamir (ـهُ atau ـهِ) berada di antara dua huruf berharakat, dan sesudahnya bukan hamzah.", contoh: [["إِنَّهُ كَانَ", ""], ["لَهُ مَا", ""]] },
+        { nama: "Mad Shilah Thawilah", huruf: "", cara: "4 sampai 5 harakat. Ha dhamir berada di antara dua huruf berharakat, dan sesudahnya hamzah.", contoh: [["مَالَهُ أَخْلَدَهُ", "Al-Humazah: 3"]] },
+        { nama: "Mad Lazim Kilmi Mukhaffaf", huruf: "", cara: "6 harakat. Mad bertemu sukun asli dalam satu kata, tanpa tasydid. Hanya ada pada dua tempat.", contoh: [["آلْآنَ", "Yunus: 51 dan 91"]] },
+        { nama: "Mad Lazim Harfi", huruf: "ن ق ص ل م س ع ك", cara: "6 harakat. Terjadi pada huruf-huruf pembuka surah yang namanya terdiri dari tiga huruf dengan huruf tengah berupa huruf mad.", contoh: [["الٓمٓ", "Al-Baqarah: 1"], ["نٓ", "Al-Qalam: 1"], ["قٓ", "Qaf: 1"]] }
+    ]};
+    AKHIR.aturan.splice(1, 0,
+        { nama: "Jenis Waqaf", huruf: "", cara: "Waqaf tam: berhenti di kalimat yang sempurna maknanya. Waqaf kafi: kalimat sempurna tetapi maknanya masih berkaitan dengan sesudahnya. Waqaf hasan: berhenti di kata yang baik tetapi masih terikat lafaz dengan sesudahnya, sehingga tidak dianjurkan memulai dari kata berikutnya. Waqaf qabih: berhenti di tempat yang merusak makna, jadi harus dihindari.", contoh: [] },
+        { nama: "Hamzah Washal dan Memulai Bacaan", huruf: "ٱ", cara: "Hamzah washal dibaca bila memulai bacaan, dan tidak dibaca bila bersambung dengan kata sebelumnya. Pada alif lam dibaca fathah. Pada kebanyakan kata lain dibaca kasrah. Pada kata kerja yang huruf ketiganya berdhammah asli, dibaca dhammah.", contoh: [["ٱلْحَمْدُ", "dimulai dengan fathah"], ["ٱسْمُ", "dimulai dengan kasrah"], ["ٱنظُرُوا", "dimulai dengan dhammah"]] }
+    );
+    const SEMUA = [AWAL, DATA[0], DATA[1], DATA[2], PERTEMUAN, TEBAL, DATA[4], DATA[3], MAD_FARI, AKHIR];
+
+    function buat(tag, kelas, teks) {
+        const n = document.createElement(tag);
+        if (kelas) n.className = kelas;
+        if (teks !== undefined) n.textContent = teks;
+        return n;
+    }
+
+    const isi = document.getElementById("isi");
+    const chips = document.getElementById("chips");
+
+    SEMUA.forEach(function (t, i) {
+        t.judul = "Tahap " + (i + 1) + ": " + t.judul;
+        const id = "t" + i;
+        const a = buat("a", "", t.judul);
+        a.href = "#" + id;
+        chips.appendChild(a);
+
+        const h = buat("h2", "", t.judul);
+        h.id = id;
+        isi.appendChild(h);
+        isi.appendChild(buat("p", "intro", t.intro));
+
+        t.aturan.forEach(function (r) {
+            const k = buat("article", "aturan");
+            k.appendChild(buat("h3", "", r.nama));
+            if (r.huruf) {
+                const p = buat("p", "huruf", "Huruf: ");
+                const ar = buat("span", "arab", r.huruf);
+                ar.lang = "ar";
+                p.appendChild(ar);
+                k.appendChild(p);
+            }
+            k.appendChild(buat("p", "", r.cara));
+            const c = buat("div", "contoh");
+            r.contoh.forEach(function (x) {
+                const d = buat("div");
+                const ar = buat("span", "arab", x[0]);
+                ar.lang = "ar";
+                d.appendChild(ar);
+                if (x[1]) d.appendChild(buat("small", "", x[1]));
+                c.appendChild(d);
+            });
+            k.appendChild(c);
+            isi.appendChild(k);
+        });
+    });
+
+    /* Latihan */
+    const SOAL = [
+        ["Apa hukum nun sukun yang bertemu huruf ba?", ["Ikhfa haqiqi", "Iqlab", "Izhar halqi", "Idgham bighunnah"], 1, "مِنْ بَعْدِ"],
+        ["Apa hukum nun sukun yang bertemu huruf ra?", ["Idgham bilaghunnah", "Idgham bighunnah", "Ikhfa haqiqi", "Iqlab"], 0, "مِنْ رَبِّهِمْ"],
+        ["Berapa jumlah huruf izhar halqi?", ["4", "5", "6", "15"], 2],
+        ["Apa hukum nun sukun pada kata ini?", ["Izhar halqi", "Ikhfa haqiqi", "Iqlab", "Idgham bilaghunnah"], 1, "مِنْ قَبْلُ"],
+        ["Apa hukum mim sukun pada kata ini?", ["Ikhfa syafawi", "Izhar syafawi", "Idgham mimi", "Iqlab"], 2, "لَهُمْ مَا"],
+        ["Berapa harakat panjang mad thabi’i?", ["2 harakat", "4 harakat", "5 harakat", "6 harakat"], 0],
+        ["Kata ini termasuk mad apa?", ["Mad thabi’i", "Mad wajib muttashil", "Mad jaiz munfashil", "Mad lazim"], 1, "جَاءَ"],
+        ["Kata ini termasuk mad apa?", ["Mad badal", "Mad layyin", "Mad lazim kilmi muthaqqal", "Mad thabi’i"], 2, "الضَّالِّينَ"],
+        ["Huruf manakah yang termasuk huruf qalqalah?", ["ق ط ب ج د", "ا ب ت ث ج", "ي ن م و", "ء ه ع ح غ خ"], 0],
+        ["Apa hukum alif lam pada kata ini?", ["Alif lam qamariyah", "Alif lam syamsiyah", "Idgham mimi", "Izhar halqi"], 1, "الشَّمْسُ"],
+        ["Dua huruf ini bertemu: dal dan ta. Apa hukumnya?", ["Idgham mutamatsilain", "Idgham mutajanisain", "Idgham mutaqaribain", "Izhar mutlaq"], 1, "قَدْ تَبَيَّنَ"],
+        ["Bagaimana huruf ra pada kata ini dibaca?", ["Tebal", "Tipis", "Dengan dengung", "Dengan qalqalah"], 1, "فِرْعَوْنَ"]
+    ];
+    (function () {
+        const a = buat("a", "", "Latihan");
+        a.href = "#latihan";
+        chips.appendChild(a);
+        const h = buat("h2", "", "Latihan");
+        h.id = "latihan";
+        isi.appendChild(h);
+        isi.appendChild(buat("p", "intro", "Pilih jawaban yang benar. Hasilnya langsung diperiksa."));
+        let benar = 0, dijawab = 0;
+        const skor = buat("p", "skor", "Skor: 0 dari " + SOAL.length);
+        SOAL.forEach(function (s, i) {
+            const k = buat("article", "aturan");
+            k.appendChild(buat("h3", "", (i + 1) + ". " + s[0]));
+            if (s[3]) {
+                const ar = buat("span", "arab", s[3]);
+                ar.lang = "ar";
+                ar.style.fontSize = "1.9rem";
+                ar.style.display = "block";
+                ar.style.textAlign = "center";
+                k.appendChild(ar);
+            }
+            const ops = buat("div", "opsi");
+            s[1].forEach(function (o, j) {
+                const b = buat("button", "pilih", o);
+                b.type = "button";
+                b.addEventListener("click", function () {
+                    if (k.dataset.sudah) return;
+                    k.dataset.sudah = "1";
+                    dijawab++;
+                    const ok = j === s[2];
+                    if (ok) benar++;
+                    b.classList.add(ok ? "benar" : "salah");
+                    if (!ok) ops.children[s[2]].classList.add("benar");
+                    skor.textContent = "Skor: " + benar + " dari " + SOAL.length + (dijawab === SOAL.length ? ". Selesai, barakallahu fiik!" : "");
+                });
+                ops.appendChild(b);
+            });
+            k.appendChild(ops);
+            isi.appendChild(k);
+        });
+        isi.appendChild(skor);
+    })();
+
+    /* Tema (berbagi dengan halaman lain) */
+    function baca(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    let tema = baca("quran:tema");
+    if (tema === "terang" || tema === "gelap") document.documentElement.setAttribute("data-tema", tema); else tema = "";
+    document.getElementById("btn-tema").addEventListener("click", function () {
+        const gelap = tema ? tema === "gelap" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        tema = gelap ? "terang" : "gelap";
+        document.documentElement.setAttribute("data-tema", tema);
+        try { localStorage.setItem("quran:tema", tema); } catch (e) {}
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06201a">
+    <title>Nūra Qur`an | Your Journey with the Qur'an</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f1e8;
+            color: #263b2d;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #245c3a;
+        }
+
+        h2 {
+            color: #38734d;
+        }
+
+        nav {
+            margin-bottom: 40px;
+        }
+
+        nav a {
+            color: #245c3a;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        section {
+            min-height: 300px;
+            padding-top: 20px;
+        }
+        .daftar-surah {
+            margin-top: 20px;
+        }
+
+        .surah {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        .surah h3 {
+            color: #245c3a;
+            margin: 0;
+        }
+/* Pengaturan tampilan HP */
+@media (max-width: 600px) {
+ section {
+    min-height: auto;
+    padding-top: 20px;
+}
+    body {
+        padding: 15px;
+    }
+    
+    section {
+    min-height: auto;
+    padding-top: 15px;
+}
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    nav a {
+        margin-right: 0;
+    }
+
+    .surah {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .teks-arab {
+        font-size: 26px;
+        line-height: 2;
+    }
+
+    .terjemahan {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    section {
+        min-height: auto;
+        padding-top: 15px;
+    }
+}
+
+
+/* DESAIN MENU UTAMA */
+.menu-utama {
+    margin-top: 35px;
+}
+
+.menu-utama h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.menu-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8e5dc;
+    transition: 0.2s;
+}
+
+.menu-card h3 {
+    color: #245c3a;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.menu-card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.ikon-menu {
+    font-size: 32px;
+}
+
+/* PENYESUAIAN HP */
+@media (max-width: 600px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .menu-card {
+        padding: 20px;
+    }
+
+    .menu-utama h2 {
+        font-size: 23px;
+    }
+}
+
+
+/* TARGET HARIAN */
+.target-harian { position: relative; overflow: hidden; margin-top: 30px; padding: 26px; border-radius: 24px; color: #fff;
+    background: radial-gradient(circle at 12% 0%, rgba(232,201,122,.28), transparent 45%), radial-gradient(circle at 100% 100%, rgba(255,255,255,.12), transparent 40%), linear-gradient(135deg, #245c3a, #17402a);
+    box-shadow: 0 12px 32px rgba(36,92,58,.28); }
+.target-harian::before { content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none;
+    background-image: repeating-conic-gradient(#fff 0 10deg, transparent 10deg 20deg); background-size: 52px 52px; }
+.target-harian > * { position: relative; }
+.th-kepala { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.label-target { margin: 0; font-size: 12px; letter-spacing: .16em; font-weight: 700; color: #e8c97a; }
+.target-harian h2 { color: #fff; margin: 4px 0; font-size: 26px; }
+.th-tanggal { margin: 0; opacity: .85; }
+.t-atur { flex: none; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.12); color: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+.th-bar { height: 10px; margin-top: 18px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+#target-bar { height: 100%; width: 0; background: linear-gradient(90deg, #e8c97a, #fff); transition: width .5s; }
+#target-ringkas { margin: 8px 0 0; font-weight: 700; }
+.target-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+.target { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 22px 20px 20px; border-radius: 20px; background: #fffdf7; color: #263b2d; }
+.target::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--aksen); }
+.t-atas { display: flex; justify-content: space-between; align-items: center; }
+.t-ikon { font-size: 30px; }
+.t-api { padding: 4px 10px; border-radius: 999px; background: #fff1d6; color: #8a5a00; font-size: 13px; font-weight: 700; }
+.target h3 { margin: 4px 0 0; color: #245c3a; font-size: 20px; }
+.t-janji { margin: 0; color: var(--aksen); font-weight: 700; }
+.t-ring { position: relative; width: 96px; height: 96px; margin: 8px auto; }
+.t-ring svg { width: 100%; height: 100%; }
+.ring-latar { fill: none; stroke: #ece6d6; stroke-width: 8; }
+.ring-isi { fill: none; stroke: var(--aksen); stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray .6s; }
+.ring-angka { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: #245c3a; }
+.t-hari { margin: 0; text-align: center; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8f80; }
+.t-isi { margin: 0; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.4; }
+.t-info { flex: 1; margin: 4px 0 8px; text-align: center; font-size: 13px; line-height: 1.5; color: #66705f; }
+.t-tombol { border: 2px solid var(--aksen); border-radius: 12px; padding: 12px; background: var(--aksen); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.t-tombol:disabled { opacity: .5; cursor: not-allowed; }
+.target.selesai { background: #f2fbf4; }
+.target.selesai .t-tombol { background: transparent; color: var(--aksen); }
+.target.baru { animation: pop .5s; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+a.menu-card { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+.menu-card[data-bagian] { cursor: pointer; }
+.menu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,.1); }
+dialog { width: min(420px, calc(100% - 24px)); padding: 0; border: 0; border-radius: 16px; --aksen: #245c3a; }
+dialog::backdrop { background: rgba(0,0,0,.5); }
+.dlg-isi { padding: 22px; }
+.dlg-isi h3 { margin: 0 0 4px; color: #245c3a; }
+.dlg-isi label { display: block; margin-top: 12px; font-weight: 700; }
+.dlg-isi input { width: 100%; margin-top: 4px; padding: 10px; border: 1px solid #ddd6c2; border-radius: 8px; font: inherit; }
+.dlg-aksi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.dlg-aksi .t-tombol { flex: 1; }
+.dlg-aksi .sekunder { background: transparent; color: #245c3a; }
+@media (max-width: 600px) {
+    .target-harian { padding: 18px; border-radius: 20px; }
+    .target-harian h2 { font-size: 22px; }
+    .target-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .target.baru { animation: none; } #target-bar, .ring-isi { transition: none; } }
+.kembali-beranda { display: inline-block; margin-bottom: 8px; color: #245c3a; font-weight: 700; text-decoration: none; }
+
+/* NADA WARNA BARU */
+body { background: linear-gradient(180deg, #e0f2ea 0, #f4f1e8 380px, #fbf1e2 100%); min-height: 100vh; }
+.menu-utama h2 { color: #0f5c4a; }
+.menu-card { position: relative; overflow: hidden; background: #fff; }
+.menu-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--aksen, #245c3a); }
+.menu-card h3 { color: color-mix(in srgb, var(--aksen, #245c3a) 80%, #000); }
+.ikon-menu { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 18px; background: color-mix(in srgb, var(--aksen, #245c3a) 16%, #fff); font-size: 30px; }
+
+/* HERO */
+.hero-baru { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center; padding: 30px; border-radius: 28px; color: #fff;
+    background: radial-gradient(circle at 85% 10%, rgba(255,214,102,.35), transparent 40%), radial-gradient(circle at 0% 100%, rgba(255,255,255,.15), transparent 45%), linear-gradient(135deg, #0f5c4a 0%, #1f8a70 50%, #2b6f9e 100%);
+    box-shadow: 0 14px 34px rgba(15,92,74,.3); }
+.hero-baru::after { content: "☪"; position: absolute; right: 18px; top: -24px; font-size: 170px; line-height: 1; opacity: .1; pointer-events: none; }
+.hero-baru > * { position: relative; z-index: 1; }
+.label-beranda { margin: 0; font-size: 12px; letter-spacing: .2em; font-weight: 700; color: #ffe08a; }
+.hero-arab { margin: 8px 0 0; font-family: "Amiri Quran", "Traditional Arabic", serif; font-size: 30px; line-height: 1.8; color: #ffe08a; direction: rtl; text-align: left; }
+.hero-baru h1 { color: #fff; margin: 2px 0 6px; font-size: 40px; line-height: 1.15; }
+.hero-sapa { margin: 0; font-weight: 700; }
+.deskripsi-beranda { margin: 10px 0 14px; font-size: 17px; line-height: 1.6; opacity: .95; }
+.hero-chip { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-chip span { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.18); font-weight: 700; font-size: 14px; }
+.hero-berikut { padding: 20px; border-radius: 22px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); text-align: center; }
+.hb-label { margin: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+.hb-nama { margin: 4px 0 0; font-size: 30px; font-weight: 800; }
+.hb-jam { margin: 0; font-size: 20px; font-weight: 700; color: #ffe08a; }
+.hb-hitung { margin: 8px 0; font-size: 34px; font-weight: 800; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.hb-lokasi { margin: 0; font-size: 13px; opacity: .9; }
+
+/* JADWAL SHOLAT */
+.sholat-panel { margin-top: 22px; padding: 22px; border-radius: 24px; background: #fff; border: 1px solid #e8e5dc; border-top: 6px solid #1f9a8a; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.sp-kepala { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.sholat-panel h2 { margin: 0; color: #0f5c4a; }
+.sp-ayat { margin: 4px 0 0; max-width: 560px; font-size: 14px; color: #555; }
+.sp-btn { border: 2px solid #1f9a8a; border-radius: 999px; padding: 10px 16px; background: #1f9a8a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.sp-btn.sekunder { background: #fff; color: #1f9a8a; }
+.sp-lokasi { margin: 10px 0 0; font-weight: 700; color: #0f5c4a; }
+.sholat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 14px; }
+.sh { padding: 14px 8px; border-radius: 16px; text-align: center; border: 2px solid transparent; background: color-mix(in srgb, var(--w) 14%, #fff); transition: .2s; }
+.sh .si { font-size: 24px; }
+.sh .sn { display: block; font-weight: 700; color: color-mix(in srgb, var(--w) 80%, #000); }
+.sh .sj { display: block; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sh.lewat { opacity: .55; }
+.sh.berikut { border-color: var(--w); transform: translateY(-3px); box-shadow: 0 6px 18px color-mix(in srgb, var(--w) 40%, transparent); }
+.sh.berikut::after { content: "berikutnya"; display: block; font-size: 11px; font-weight: 700; color: var(--w); }
+.sp-ingat { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.sp-ingat select { padding: 8px; border: 1px solid #ddd6c2; border-radius: 8px; font: inherit; }
+.sp-pesan, .sp-galat { margin: 8px 0 0; font-size: 14px; color: #8a5a00; }
+.sp-sumber { margin: 10px 0 0; font-size: 12px; color: #777; }
+.sholat-banner { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 12px; width: min(520px, calc(100% - 24px)); padding: 14px 16px; border-radius: 16px; color: #fff; background: linear-gradient(135deg, #d6455d, #8e5bb5); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+.sholat-banner[hidden] { display: none; }
+.sholat-banner strong { display: block; font-size: 17px; }
+.sholat-banner button { margin-left: auto; border: 0; border-radius: 10px; padding: 8px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+@media (max-width: 700px) {
+    .hero-baru { grid-template-columns: 1fr; padding: 22px; }
+    .hero-baru h1 { font-size: 32px; }
+    .hero-arab { font-size: 24px; }
+    .sholat-grid { grid-template-columns: repeat(3, 1fr); }
+    .sholat-panel { padding: 18px; }
+}
+.target { cursor: pointer; }
+.target:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+.t-buka { margin: 0 0 8px; text-align: center; font-size: 13px; font-weight: 700; color: var(--aksen); }
+
+/* TEMA PREMIUM: HIJAU GELAP DAN EMAS */
+:root { --emas: #d9b86c; --gading: #f1ead6; --redup: #a9b8a8; --garis-emas: rgba(217,184,108,.28); }
+body { color: var(--gading); font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at 15% -8%, #14503b 0, transparent 46%), radial-gradient(circle at 100% 0, #153f33 0, transparent 40%), linear-gradient(180deg, #06201a, #051812); }
+h1, h2 { color: var(--emas); }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.logo { width: 56px; height: 56px; flex: none; }
+.brand-nama { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: .02em;
+    background: linear-gradient(90deg, #f6e3a6, #c9a24b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-tag { margin: 5px 0 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--redup); }
+.hero-baru { border: 1px solid var(--garis-emas); box-shadow: 0 18px 44px rgba(0,0,0,.45);
+    background: radial-gradient(circle at 88% 8%, rgba(217,184,108,.26), transparent 42%), linear-gradient(135deg, #0d4a37 0%, #0a3a2b 55%, #072a20 100%); }
+.hero-baru::after { color: var(--emas); opacity: .13; }
+.label-beranda { color: var(--emas); }
+.hero-arab { color: #e8c97a; }
+.hero-baru h1 { color: var(--gading); font-family: "Cormorant Garamond", Georgia, serif; font-size: 48px; font-weight: 600; }
+.hero-sapa { color: var(--gading); }
+.hero-chip a { display: inline-block; padding: 8px 16px; border: 1px solid var(--garis-emas); border-radius: 999px; background: rgba(217,184,108,.1); color: var(--gading); font-weight: 700; font-size: 14px; text-decoration: none; transition: .2s; }
+.hero-chip a:hover { background: var(--emas); color: #06201a; transform: translateY(-2px); }
+.hero-berikut { background: rgba(6,32,26,.55); border: 1px solid var(--garis-emas); }
+.hb-jam { color: var(--emas); }
+.sholat-panel { background: linear-gradient(180deg, #0e3023, #0a251b); border: 1px solid var(--garis-emas); border-top: 3px solid var(--emas); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+.sholat-panel h2 { color: var(--emas); }
+.sp-ayat, .sp-sumber { color: var(--redup); }
+.sp-lokasi { color: var(--gading); }
+.sp-info { font-weight: 700; color: var(--emas); }
+.sp-btn { background: linear-gradient(135deg, #e6c878, #c9a24b); border-color: #c9a24b; color: #06201a; }
+.sp-btn.sekunder { background: transparent; color: var(--emas); }
+.sh { background: color-mix(in srgb, var(--w) 12%, #0b281d); }
+.sh .sn { color: var(--w); }
+.sh .sj { color: var(--gading); }
+.sp-pesan, .sp-galat { color: #e8c97a; }
+.sholat-banner { background: linear-gradient(135deg, #f0d891, #b8912f); color: #06201a; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+.sholat-banner button { background: #06201a; color: var(--emas); }
+.target-harian { border: 1px solid var(--garis-emas); background: radial-gradient(circle at 12% 0, rgba(217,184,108,.2), transparent 45%), linear-gradient(135deg, #0c3f30, #082d22); }
+.target-harian h2 { color: var(--gading); }
+.label-target { color: var(--emas); }
+.t-atur { border-color: var(--garis-emas); color: var(--emas); }
+#target-bar { background: linear-gradient(90deg, #c9a24b, #f3dd9c); }
+.target { background: #0f3326; color: var(--gading); border: 1px solid var(--garis-emas); }
+.target h3, .ring-angka, .t-isi { color: var(--gading); }
+.t-hari, .t-info { color: var(--redup); }
+.ring-latar { stroke: rgba(255,255,255,.12); }
+.t-api { background: rgba(217,184,108,.18); color: var(--emas); }
+.target.selesai { background: #123d2d; }
+.t-tombol { color: #06201a; }
+.target.selesai .t-tombol { color: var(--aksen); }
+.target:nth-child(1) { --aksen: #8fd0b0 !important; }
+.target:nth-child(2) { --aksen: #e0bd6a !important; }
+.target:nth-child(3) { --aksen: #9cc8cf !important; }
+.t-buka { color: var(--aksen); }
+dialog { background: #0e2d23; color: var(--gading); border: 1px solid var(--garis-emas); }
+.dlg-isi h3 { color: var(--emas); }
+.dlg-isi input { background: #07201a; color: var(--gading); border-color: var(--garis-emas); }
+dialog .t-tombol { --aksen: #d9b86c; color: #06201a; }
+dialog .dlg-aksi .sekunder { color: var(--emas); }
+.menu-utama h2 { color: var(--emas); }
+.menu-utama p { color: var(--redup); }
+.menu-card { --aksen: #d9b86c !important; background: linear-gradient(180deg, #0f3326, #0b281d); border: 1px solid var(--garis-emas); box-shadow: 0 8px 22px rgba(0,0,0,.3); }
+.menu-card:hover { border-color: var(--emas); box-shadow: 0 12px 28px rgba(0,0,0,.45); }
+.menu-card h3 { color: var(--gading); }
+.menu-card p { color: var(--redup); }
+.ikon-menu { background: rgba(217,184,108,.14); }
+#alquran p { color: var(--redup); }
+.kembali-beranda { color: var(--emas); }
+.surah { background: #0f3326; border: 1px solid var(--garis-emas); color: var(--gading); }
+.surah h3 { color: var(--emas); }
+#halaman-baca button { padding: 10px 16px; border: 1px solid var(--emas); border-radius: 999px; background: transparent; color: var(--emas); font: inherit; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+#isi-surah h2 { text-align: center; }
+#isi-surah > p { text-align: center; }
+.teks-arab { direction: rtl; text-align: right; font-family: "Amiri Quran", "Traditional Arabic", serif; font-size: 30px; line-height: 2.4; color: var(--gading); }
+.terjemahan { color: var(--redup); }
+#isi-surah hr { border: 0; border-top: 1px solid var(--garis-emas); }
+@media (max-width: 700px) { .hero-baru h1 { font-size: 34px; } .brand-nama { font-size: 28px; } .teks-arab { font-size: 26px; } }
+</style>
+</head>
+
+<body>
+
+    
+
+    
+<section id="beranda">
+    <header class="brand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+            <defs><linearGradient id="emasLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dd9c"/><stop offset="1" stop-color="#b8912f"/></linearGradient></defs>
+            <circle cx="24" cy="24" r="22" fill="#0a3a2b" stroke="url(#emasLogo)" stroke-width="1.6"/>
+            <path d="M31 9.5A16 16 0 1 0 31 38.5 15 15 0 0 1 31 9.5Z" fill="url(#emasLogo)"/>
+            <path d="M36 19l1.6 3.4 3.4 1.6-3.4 1.6L36 29l-1.6-3.4L31 24l3.4-1.6z" fill="url(#emasLogo)"/>
+        </svg>
+        <div>
+            <p class="brand-nama">Nūra Qur`an</p>
+            <p class="brand-tag">Your Journey with the Qur'an</p>
+        </div>
+    </header>
+
+    <div class="hero-baru">
+        <div class="hero-teks">
+            <p class="label-beranda">SELAMAT DATANG</p>
+            <p class="hero-arab" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+            <h1>Assalamu’alaikum!</h1>
+            <p class="hero-sapa" id="hero-sapa"></p>
+            <p class="deskripsi-beranda">Mari membaca, memahami, dan mempelajari Al-Qur’an dalam satu tempat.</p>
+            <div class="hero-chip"><a href="#alquran">📖 Baca</a><a href="tafsir.html">💡 Pahami</a><a href="target.html?t=hafalan">🌱 Hafalkan</a><a href="target.html?t=murajaah">🔁 Muraja’ah</a></div>
+        </div>
+        <div class="hero-berikut">
+            <p class="hb-label">Sholat berikutnya</p>
+            <p class="hb-nama" id="hb-nama">…</p>
+            <p class="hb-jam" id="hb-jam">--:--</p>
+            <p class="hb-hitung" id="hb-hitung">--:--:--</p>
+            <p class="hb-lokasi" id="hb-lokasi"></p>
+        </div>
+    </div>
+
+    <div class="sholat-banner" id="sholat-banner" role="alert" hidden>
+        <span style="font-size:30px">🕌</span>
+        <div><strong id="banner-judul"></strong><span id="banner-isi"></span></div>
+        <button type="button" id="banner-tutup">Tutup</button>
+    </div>
+
+    <div class="sholat-panel">
+        <div class="sp-kepala">
+            <div>
+                <h2>Jadwal Sholat</h2>
+                <p class="sp-ayat">Sesungguhnya sholat adalah kewajiban yang waktunya telah ditentukan bagi orang-orang mukmin (QS. An-Nisa: 103).</p>
+            </div>
+            <button class="sp-btn" id="sholat-lokasi-btn" type="button">📍 Pakai lokasi saya</button>
+        </div>
+        <p class="sp-lokasi" id="sholat-lokasi"></p>
+        <div class="sholat-grid" id="sholat-grid"></div>
+        <p class="sp-galat" id="sholat-galat" hidden>Jadwal belum dapat dimuat. Periksa koneksi internet. <button class="sp-btn sekunder" id="sholat-ulang" type="button">Coba lagi</button></p>
+        <div class="sp-ingat">
+            <button class="sp-btn" id="sholat-ingat" type="button">🔕 Pengingat: Mati</button>
+            <span class="sp-info">⏰ Diingatkan 10 menit sebelum dan tepat waktu</span>
+            <button class="sp-btn sekunder" id="sholat-coba" type="button">Coba pengingat</button>
+        </div>
+        <p class="sp-pesan" id="sholat-pesan"></p>
+        <p class="sp-sumber">Perhitungan memakai metode Kemenag RI (sumber data aladhan.com). Cocokkan dengan jadwal masjid setempat.</p>
+    </div>
+
+    <div class="target-harian">
+        <div class="th-kepala">
+            <div>
+                <p class="label-target">TARGET HARIAN</p>
+                <h2>Istiqamah, sedikit demi sedikit</h2>
+                <p class="th-tanggal" id="target-tanggal"></p>
+            </div>
+            <button class="t-atur" id="t-atur" type="button">⚙ Atur</button>
+        </div>
+        <div class="th-bar"><div id="target-bar"></div></div>
+        <p id="target-ringkas"></p>
+        <div class="target-grid" id="target-grid"></div>
+    </div>
+
+    <dialog id="dlg-target">
+        <form class="dlg-isi" id="form-target">
+            <h3>Atur posisi target</h3>
+            <p>Isi sesuai posisi Anda saat ini.</p>
+            <label for="in-hafalan">Jumlah ayat yang sudah dihafal</label>
+            <input type="number" id="in-hafalan" min="0" max="6236">
+            <label for="in-murajaah">Juz muraja’ah hari ini (1 sampai 30)</label>
+            <input type="number" id="in-murajaah" min="1" max="30">
+            <label for="in-khataman">Juz khataman hari ini (1 sampai 30)</label>
+            <input type="number" id="in-khataman" min="1" max="30">
+            <div class="dlg-aksi">
+                <button class="t-tombol" type="submit">Simpan</button>
+                <button class="t-tombol sekunder" type="button" id="t-batal">Batal</button>
+                <button class="t-tombol sekunder" type="button" id="t-reset">Atur ulang semua</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="menu-utama">
+        <h2>Jelajahi Al-Qur'an</h2>
+        <p>Pilih menu pembelajaran yang ingin kamu buka.</p>
+
+        <div class="menu-grid">
+
+           
+
+            <div class="menu-card" data-bagian="alquran" style="--aksen:#2f8f5b">
+                <div class="ikon-menu">📚</div>
+                <h3>Al-Qur'an dan Terjemah</h3>
+                <p>Membaca ayat Al-Qur’an per surah beserta terjemahan bahasa Indonesia.</p>
+            </div>
+
+            <a class="menu-card" href="tafsir.html" style="--aksen:#2b6f9e">
+                <div class="ikon-menu">📜</div>
+                <h3>Tafsir Al-Qur'an</h3>
+                <p>Tafsir Jalalain, Al-Muyassar, dan Al-Waseet berbahasa Arab dengan arti Indonesia, serta Tafsir Kemenag.</p>
+            </a>
+
+            <a class="menu-card" href="tajwid.html" style="--aksen:#8e5bb5">
+                <div class="ikon-menu">✍️</div>
+                <h3>Ilmu Tajwid</h3>
+                <p>Belajar tajwid bertahap, dari huruf berharakat sampai bacaan gharib, lengkap dengan latihan soal.</p>
+            </a>
+
+            <a class="menu-card" href="makharij.html" style="--aksen:#e07a2f">
+                <div class="ikon-menu">🔤</div>
+                <h3>Makharijul Huruf</h3>
+                <p>Latihan makhraj dan sifat huruf, lengkap dengan latihan soal.</p>
+            </a>
+            <a class="menu-card" href="qibla.html" style="--aksen:#d9b86c">
+                <div class="ikon-menu">🧭</div>
+                <h3>Arah Kiblat</h3>
+                <p>Temukan arah kiblat dengan kompas digital dan lokasi perangkatmu.</p>
+            </a>
+        
+    </div>
+</section>
+
+
+<section id="alquran" style="display: none;">
+    <a class="kembali-beranda" href="#beranda">← Beranda</a>
+    <h2>Al-Qur'an dan Terjemah</h2>
+    <p>Pilih surah untuk membaca ayat beserta terjemahannya.</p>
+
+    <div id="halaman-daftar">
+    <div class="daftar-surah">
+        <p id="status-surah">
+            Sedang memuat daftar surah...
+        </p>
+    </div>
+</div>
+
+<div id="halaman-baca" style="display: none;">
+    <button onclick="kembaliKeDaftar()">
+        ← Kembali ke daftar surah
+    </button>
+
+    <div id="isi-surah"></div>
+</div></section>
+
+<script>
+async function tampilkanIsiSurah(nomor) {
+    const tempatAyat = document.getElementById("isi-surah");
+  document.getElementById("halaman-daftar").style.display = "none";
+document.getElementById("halaman-baca").style.display = "block";    
+    
+    tempatAyat.innerHTML = "<p>Sedang memuat ayat...</p>";
+
+    try {
+        const response = await fetch(
+            `https://api.alquran.cloud/v1/surah/${nomor}/editions/quran-uthmani,id.indonesian`
+        );
+
+        const hasil = await response.json();
+
+        if (hasil.code !== 200) {
+            throw new Error("Gagal mengambil ayat");
+        }
+
+        const arab = hasil.data[0];
+        const indonesia = hasil.data[1];
+
+        tempatAyat.innerHTML = `
+            <h2>${arab.name}</h2>
+            <p>${arab.englishName}</p>
+        `;
+
+        arab.ayahs.forEach(function(ayat, index) {
+            tempatAyat.innerHTML += `
+                <div class="ayat">
+                    <p class="teks-arab">${ayat.text}</p>
+                    <p class="terjemahan">
+                        ${indonesia.ayahs[index].text}
+                    </p>
+                    <hr>
+                </div>
+            `;
+        });
+
+    } catch (error) {
+        tempatAyat.innerHTML =
+            "<p>Maaf, ayat gagal dimuat. Periksa koneksi internet.</p>";
+    }
+}
+async function tampilkanSurah() {
+    const status = document.getElementById("status-surah");
+
+    try {
+        const response = await fetch(
+            "https://api.alquran.cloud/v1/surah"
+        );
+
+        const hasil = await response.json();
+
+        if (hasil.code !== 200) {
+            throw new Error("Data gagal diambil");
+        }
+
+        status.innerHTML = "";
+        window.DAFTAR_SURAH = hasil.data;
+        if (window.renderTarget) window.renderTarget();
+
+        hasil.data.forEach(function(surah) {
+            const kartu = document.createElement("div");
+            kartu.className = "surah";
+
+kartu.innerHTML = `
+    <h3>${surah.number}. ${surah.englishName}</h3>
+    <p>${surah.name}</p>
+    <p>${surah.numberOfAyahs} Ayat</p>
+`;
+
+kartu.style.cursor = "pointer";
+
+kartu.addEventListener("click", function() {
+    tampilkanIsiSurah(surah.number);
+});
+            document.querySelector(".daftar-surah")
+                .appendChild(kartu);
+        });
+
+    } catch (error) {
+        status.textContent =
+            "Maaf, daftar surah gagal dimuat. Periksa koneksi internet.";
+    }
+}
+
+function kembaliKeDaftar() {
+    document.getElementById("halaman-baca").style.display = "none";
+    document.getElementById("halaman-daftar").style.display = "block";
+}
+
+
+function sesuaikanBagian() {
+    const alquran = location.hash === "#alquran";
+    document.getElementById("alquran").style.display = alquran ? "block" : "none";
+    document.getElementById("beranda").style.display = alquran ? "none" : "block";
+}
+window.addEventListener("hashchange", sesuaikanBagian);
+document.querySelectorAll("[data-bagian]").forEach(function (kartu) {
+    kartu.addEventListener("click", function () { location.hash = "#" + kartu.dataset.bagian; });
+});
+sesuaikanBagian();
+
+/* ===== TARGET HARIAN ===== */
+(function () {
+    const AYAT = [7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6];
+    const JUZ = [[1, 1], [2, 142], [2, 253], [3, 92], [4, 24], [4, 148], [5, 82], [6, 111], [7, 88], [8, 41], [9, 93], [11, 6], [12, 53], [15, 1], [17, 1], [18, 75], [21, 1], [23, 1], [25, 21], [27, 56], [29, 46], [33, 31], [36, 28], [39, 32], [41, 47], [46, 1], [51, 31], [58, 1], [67, 1], [78, 1]];
+    const TOTAL = 6236;
+    const KUNCI = "target:v1";
+    const KONFIG = {
+        hafalan: { ikon: "🌱", judul: "Target Hafalan", janji: "10 ayat setiap hari", aksen: "#2f8f5b", buka: "🎧 Dengar dan hafalkan ayat hari ini ›" },
+        murajaah: { ikon: "🔁", judul: "Target Muraja’ah", janji: "1 juz setiap hari", aksen: "#b8892e", buka: "📌 Buka halaman muraja’ah dan penanda ›" },
+        khataman: { ikon: "📖", judul: "Target Khataman", janji: "1 juz setiap hari", aksen: "#2b6f9e", buka: "📌 Buka halaman khataman dan penanda ›" }
+    };
+    const NAMA = Object.keys(KONFIG);
+
+    function tgl(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function hariIni() { return tgl(new Date()); }
+    function kemarin() { const d = new Date(); d.setDate(d.getDate() - 1); return tgl(d); }
+    function dasar() { return { pos: 0, siklus: 0, streak: 0, terakhir: "", sebelum: null }; }
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+    let T = { hafalan: dasar(), murajaah: dasar(), khataman: dasar() };
+    try {
+        const tersimpan = JSON.parse(localStorage.getItem(KUNCI));
+        if (tersimpan) NAMA.forEach(function (k) { if (tersimpan[k]) T[k] = Object.assign(dasar(), tersimpan[k]); });
+    } catch (e) {}
+    let baru = null;
+
+    function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(T)); } catch (e) {} }
+    function selesai(k) { return T[k].terakhir === hariIni(); }
+    function posTarget(k) { return selesai(k) && T[k].sebelum ? T[k].sebelum.pos : T[k].pos; }
+    function api(k) { const t = T[k]; return (t.terakhir === hariIni() || t.terakhir === kemarin()) ? t.streak : 0; }
+    function nama(s) { const d = window.DAFTAR_SURAH; return d && d[s - 1] ? d[s - 1].englishName : "Surah " + s; }
+    function keAyat(n) { let s = 0; while (s < 113 && n > AYAT[s]) { n -= AYAT[s]; s++; } return [s + 1, n]; }
+    function labelAyat(a, b) {
+        const x = keAyat(a), y = keAyat(b);
+        return x[0] === y[0] ? nama(x[0]) + " " + x[1] + "–" + y[1] : nama(x[0]) + " " + x[1] + " – " + nama(y[0]) + " " + y[1];
+    }
+    function angka(n) { return n.toLocaleString("id-ID"); }
+
+    function isi(k) {
+        const t = T[k], p = posTarget(k), sel = selesai(k);
+        if (k === "hafalan") {
+            const a = p + 1;
+            const hari = Math.ceil((TOTAL - t.pos) / 10);
+            return {
+                frac: (sel ? Math.min(TOTAL, p + 10) : p) / TOTAL,
+                angka: Math.floor(t.pos / TOTAL * 100) + "%",
+                utama: p >= TOTAL ? "Hafalan 30 juz selesai, Alhamdulillah" : labelAyat(a, Math.min(TOTAL, a + 9)),
+                info: angka(t.pos) + " ayat terhafal. Dengan 10 ayat sehari, sisa sekitar " + angka(hari) + " hari (sekitar " + (hari / 365).toFixed(1).replace(".", ",") + " tahun).",
+                habis: p >= TOTAL && !sel
+            };
+        }
+        const j = p + 1, w = JUZ[j - 1];
+        const selesaiJuz = sel ? p + 1 : p;
+        const putaran = (sel && t.sebelum ? t.sebelum.siklus : t.siklus);
+        const sisa = 30 - selesaiJuz;
+        return {
+            frac: selesaiJuz / 30,
+            angka: selesaiJuz + "/30",
+            utama: "Juz " + j + " (mulai " + nama(w[0]) + " ayat " + w[1] + ")",
+            info: k === "murajaah"
+                ? "Putaran ke-" + (putaran + 1) + ". Satu putaran selesai " + (sisa === 0 ? "hari ini." : "dalam " + sisa + " hari lagi.")
+                : "Sudah khatam " + putaran + " kali. Khatam berikutnya " + (sisa === 0 ? "hari ini." : "dalam " + sisa + " hari lagi."),
+            habis: false
+        };
+    }
+
+    function render() {
+        const grid = document.getElementById("target-grid");
+        if (!grid) return;
+        let jumlah = 0;
+        const keliling = 2 * Math.PI * 34;
+        grid.innerHTML = NAMA.map(function (k) {
+            const c = KONFIG[k], d = isi(k), sel = selesai(k), streak = api(k);
+            if (sel) jumlah++;
+            const garis = Math.min(1, d.frac) * keliling;
+            return '<article data-buka="' + k + '" class="target' + (sel ? " selesai" : "") + (baru === k ? " baru" : "") + '" style="--aksen:' + c.aksen + '">' +
+                '<div class="t-atas"><span class="t-ikon">' + c.ikon + '</span>' + (streak ? '<span class="t-api">🔥 ' + streak + ' hari</span>' : '') + '</div>' +
+                '<h3>' + c.judul + '</h3><p class="t-janji">' + c.janji + '</p>' +
+                '<div class="t-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ring-latar" cx="40" cy="40" r="34"/>' +
+                '<circle class="ring-isi" cx="40" cy="40" r="34" stroke-dasharray="' + garis.toFixed(1) + ' ' + keliling.toFixed(1) + '" transform="rotate(-90 40 40)"/></svg>' +
+                '<span class="ring-angka">' + d.angka + '</span></div>' +
+                '<p class="t-hari">' + (sel ? "Selesai hari ini" : "Target hari ini") + '</p><p class="t-isi">' + esc(d.utama) + '</p>' +
+                '<p class="t-info">' + esc(d.info) + '</p>' +
+                '<p class="t-buka">' + c.buka + '</p><button class="t-tombol" type="button" data-k="' + k + '"' + (d.habis ? " disabled" : "") + '>' + (sel ? "✓ Selesai (ketuk untuk batal)" : "Tandai selesai") + '</button></article>';
+        }).join("");
+        baru = null;
+
+        document.getElementById("target-tanggal").textContent = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        document.getElementById("target-bar").style.width = (jumlah / 3 * 100) + "%";
+        document.getElementById("target-ringkas").textContent = jumlah === 3
+            ? "MasyaAllah, semua target hari ini selesai! 🎉"
+            : jumlah + " dari 3 target selesai hari ini";
+    }
+    window.renderTarget = render;
+
+    function tandai(k) {
+        const t = T[k];
+        if (selesai(k)) {
+            if (t.sebelum) { t.pos = t.sebelum.pos; t.siklus = t.sebelum.siklus; t.streak = t.sebelum.streak; t.terakhir = t.sebelum.terakhir; }
+            else t.terakhir = "";
+            t.sebelum = null;
+        } else {
+            t.sebelum = { pos: t.pos, siklus: t.siklus, streak: t.streak, terakhir: t.terakhir };
+            t.streak = t.terakhir === kemarin() ? t.streak + 1 : 1;
+            t.terakhir = hariIni();
+            if (k === "hafalan") t.pos = Math.min(TOTAL, t.pos + 10);
+            else { t.pos++; if (t.pos >= 30) { t.pos = 0; t.siklus++; } }
+            baru = k;
+        }
+        simpan();
+        render();
+    }
+
+    document.getElementById("target-grid").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-k]");
+        if (b) { if (!b.disabled) tandai(b.dataset.k); return; }
+        const kartu = e.target.closest("[data-buka]");
+        if (kartu) location.href = "target.html?t=" + kartu.dataset.buka;
+    });
+
+    /* Atur posisi */
+    const dlg = document.getElementById("dlg-target");
+    document.getElementById("t-atur").addEventListener("click", function () {
+        document.getElementById("in-hafalan").value = posTarget("hafalan");
+        document.getElementById("in-murajaah").value = posTarget("murajaah") + 1;
+        document.getElementById("in-khataman").value = posTarget("khataman") + 1;
+        dlg.showModal();
+    });
+    function batas(nilai, min, max) { const n = parseInt(nilai, 10); return isNaN(n) ? min : Math.min(max, Math.max(min, n)); }
+    document.getElementById("form-target").addEventListener("submit", function (e) {
+        e.preventDefault();
+        T.hafalan.pos = batas(document.getElementById("in-hafalan").value, 0, TOTAL);
+        T.murajaah.pos = batas(document.getElementById("in-murajaah").value, 1, 30) - 1;
+        T.khataman.pos = batas(document.getElementById("in-khataman").value, 1, 30) - 1;
+        NAMA.forEach(function (k) { T[k].sebelum = null; });
+        simpan();
+        render();
+        dlg.close();
+    });
+    document.getElementById("t-batal").addEventListener("click", function () { dlg.close(); });
+    document.getElementById("t-reset").addEventListener("click", function () {
+        if (!confirm("Atur ulang semua target dari awal? Kemajuan dan hari beruntun akan dihapus.")) return;
+        T = { hafalan: dasar(), murajaah: dasar(), khataman: dasar() };
+        simpan();
+        render();
+        dlg.close();
+    });
+
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) render(); });
+    render();
+})();
+
+/* ===== JADWAL SHOLAT ===== */
+(function () {
+    const DEFAULT = { lat: -7.848, lng: 112.0178, nama: "Kediri" };
+    const SHOLAT = [
+        { k: "Fajr", n: "Subuh", i: "🌙", w: "#8fd0b0", ingat: true },
+        { k: "Sunrise", n: "Terbit", i: "🌅", w: "#f1dca4", ingat: false },
+        { k: "Dhuhr", n: "Dzuhur", i: "☀️", w: "#e2b857", ingat: true },
+        { k: "Asr", n: "Ashar", i: "🌤️", w: "#d49b3d", ingat: true },
+        { k: "Maghrib", n: "Maghrib", i: "🌇", w: "#c98a62", ingat: true },
+        { k: "Isha", n: "Isya", i: "⭐", w: "#7fb8a8", ingat: true }
+    ];
+    const $ = function (id) { return document.getElementById(id); };
+    function baca(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+    function tulis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+    let lok = baca("sholat:lokasi", DEFAULT);
+    const set = Object.assign({ aktif: false, menit: 0 }, baca("sholat:setelan", {}));
+    let waktu = null, hijri = "", tglMuat = "", terakhirBerikut = "";
+
+    function dd(d) { return String(d.getDate()).padStart(2, "0") + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear(); }
+    function jam(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+    function pecah(t) { const m = /(\d{1,2}):(\d{2})/.exec(t); const d = new Date(); d.setHours(+m[1], +m[2], 0, 0); return d; }
+
+    async function muat() {
+        const hari = dd(new Date());
+        tglMuat = hari;
+        const kc = "sholat:cache:" + hari + ":" + lok.lat.toFixed(2) + "," + lok.lng.toFixed(2);
+        let data = baca(kc, null);
+        try {
+            if (!data) {
+                const r = await fetch("https://api.aladhan.com/v1/timings/" + hari + "?latitude=" + lok.lat + "&longitude=" + lok.lng + "&method=20");
+                const j = await r.json();
+                if (j.code !== 200) throw new Error("gagal");
+                data = { t: j.data.timings, h: j.data.date.hijri };
+                tulis(kc, data);
+            }
+            waktu = {};
+            SHOLAT.forEach(function (s) { waktu[s.k] = pecah(data.t[s.k]); });
+            hijri = data.h ? data.h.day + " " + data.h.month.en + " " + data.h.year + " H" : "";
+            $("sholat-galat").hidden = true;
+        } catch (e) {
+            waktu = null;
+            $("sholat-galat").hidden = false;
+        }
+        terakhirBerikut = "";
+        tick();
+    }
+
+    function berikut() {
+        if (!waktu) return null;
+        const now = new Date();
+        const daftar = SHOLAT.filter(function (s) { return s.ingat; });
+        for (let i = 0; i < daftar.length; i++) if (waktu[daftar[i].k] > now) return { s: daftar[i], at: waktu[daftar[i].k] };
+        return { s: daftar[0], at: new Date(waktu.Fajr.getTime() + 86400000) };
+    }
+
+    function gambar(b) {
+        $("sholat-lokasi").textContent = "📍 " + lok.nama;
+        $("hb-lokasi").textContent = "📍 " + lok.nama + (hijri ? ", " + hijri : "");
+        const now = new Date();
+        $("sholat-grid").innerHTML = SHOLAT.map(function (s) {
+            const lewat = waktu && waktu[s.k] <= now && !(b && b.s.k === s.k);
+            const nxt = b && b.s.k === s.k;
+            return '<div class="sh' + (lewat ? " lewat" : "") + (nxt ? " berikut" : "") + '" style="--w:' + s.w + '"><span class="si">' + s.i + '</span><span class="sn">' + s.n + '</span><span class="sj">' + (waktu ? jam(waktu[s.k]) : "--:--") + '</span></div>';
+        }).join("");
+    }
+
+    let ctx = null;
+    function bunyiSiap() { try { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch (e) {} }
+    function bunyi() {
+        try {
+            bunyiSiap();
+            [0, 0.4, 0.8].forEach(function (t, i) {
+                const o = ctx.createOscillator(), g = ctx.createGain(), w = ctx.currentTime + t;
+                o.type = "sine"; o.frequency.value = [659, 784, 988][i];
+                g.gain.setValueAtTime(0.0001, w);
+                g.gain.exponentialRampToValueAtTime(0.22, w + 0.05);
+                g.gain.exponentialRampToValueAtTime(0.0001, w + 0.7);
+                o.connect(g); g.connect(ctx.destination); o.start(w); o.stop(w + 0.75);
+            });
+        } catch (e) {}
+    }
+    function fire(nama, menit) {
+        const judul = menit === 0 ? "Waktu " + nama + " telah tiba" : menit + " menit lagi menuju waktu " + nama;
+        const isi = menit === 0 ? "Hentikan aktivitas sejenak, ambil wudhu, dan tunaikan sholat tepat waktu." : "Bersiaplah: selesaikan aktivitas, ambil wudhu, dan siapkan diri untuk sholat.";
+        $("banner-judul").textContent = judul;
+        $("banner-isi").textContent = isi;
+        $("sholat-banner").hidden = false;
+        try { if ("Notification" in window && Notification.permission === "granted") new Notification(judul, { body: isi }); } catch (e) {}
+        bunyi();
+        try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+    }
+
+    function tick() {
+        if (dd(new Date()) !== tglMuat) { muat(); return; }
+        const b = berikut();
+        const kunci = b ? b.s.k + jam(b.at) : "";
+        if (kunci !== terakhirBerikut) { terakhirBerikut = kunci; gambar(b); }
+        if (b) {
+            const sisa = Math.max(0, Math.floor((b.at - new Date()) / 1000));
+            const h = Math.floor(sisa / 3600), m = Math.floor(sisa % 3600 / 60), d = sisa % 60;
+            $("hb-nama").textContent = b.s.n;
+            $("hb-jam").textContent = jam(b.at);
+            $("hb-hitung").textContent = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(d).padStart(2, "0");
+        } else {
+            $("hb-nama").textContent = "…";
+            $("hb-jam").textContent = "--:--";
+            $("hb-hitung").textContent = "--:--:--";
+            if (!terakhirBerikut && !waktu) gambar(null);
+        }
+        if (set.aktif && waktu) {
+            const now = Date.now();
+            let fired = baca("sholat:fired", {});
+            if (fired.tgl !== tglMuat) fired = { tgl: tglMuat };
+            SHOLAT.forEach(function (s) {
+                if (!s.ingat) return;
+                [10, 0].forEach(function (m) {
+                    const saat = waktu[s.k].getTime() - m * 60000;
+                    const id = s.k + m;
+                    if (now >= saat && now < saat + 120000 && !fired[id]) { fired[id] = 1; fire(s.n, m); }
+                });
+            });
+            tulis("sholat:fired", fired);
+        }
+    }
+
+    function perbaruiIngat() {
+        $("sholat-ingat").textContent = set.aktif ? "🔔 Pengingat: Hidup" : "🔕 Pengingat: Mati";
+        
+        const izin = "Notification" in window && Notification.permission === "granted";
+        $("sholat-pesan").textContent = !set.aktif ? "" : (izin
+            ? "Pengingat 10 menit sebelum dan tepat waktu, berjalan selama halaman ini terbuka."
+            : "Notifikasi browser belum diizinkan, jadi pengingat hanya tampil di halaman ini selama halaman terbuka.");
+    }
+
+    $("sholat-ingat").addEventListener("click", async function () {
+        set.aktif = !set.aktif;
+        if (set.aktif) bunyiSiap();
+        if (set.aktif && "Notification" in window && Notification.permission === "default") {
+            try { await Notification.requestPermission(); } catch (e) {}
+        }
+        tulis("sholat:setelan", set);
+        perbaruiIngat();
+    });
+        $("sholat-coba").addEventListener("click", function () {
+        bunyiSiap();
+        const b = berikut(), n = b ? b.s.n : "Dzuhur";
+        fire(n, 10);
+        setTimeout(function () { fire(n, 0); }, 6000);
+    });
+    $("banner-tutup").addEventListener("click", function () { $("sholat-banner").hidden = true; });
+    $("sholat-ulang").addEventListener("click", muat);
+    $("sholat-lokasi-btn").addEventListener("click", function () {
+        if (!navigator.geolocation) { $("sholat-pesan").textContent = "Browser ini tidak mendukung lokasi."; return; }
+        navigator.geolocation.getCurrentPosition(function (p) {
+            lok = { lat: p.coords.latitude, lng: p.coords.longitude, nama: "Lokasi Anda" };
+            tulis("sholat:lokasi", lok);
+            muat();
+        }, function () {
+            $("sholat-pesan").textContent = "Lokasi tidak dapat diakses. Jadwal tetap memakai " + lok.nama + ".";
+        });
+    });
+
+    /* Sapaan */
+    const jamSekarang = new Date().getHours();
+    const waktuHari = jamSekarang < 11 ? "pagi" : jamSekarang < 15 ? "siang" : jamSekarang < 18 ? "sore" : "malam";
+    $("hero-sapa").textContent = "Selamat " + waktuHari + ". Semoga hari ini penuh berkah. " + new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+    perbaruiIngat();
+    muat();
+    setInterval(tick, 1000);
+})();
+
+tampilkanSurah();
+</script>
+</body>
+</html>

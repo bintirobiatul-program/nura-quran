@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f4a36">
+<title>Tafsir Al-Qur’an | Nūra Qur`an</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --latar: #f6f1e3; --kertas: #fffcf3; --teks: #1b2e25; --teks-lembut: #5c685f;
+    --hijau: #0f4a36; --hijau-tua: #0a3526; --emas: #b08d3c; --garis: #e2d8ba;
+    --ukuran-arab: 28px;
+    --font-ui: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-arab: "Amiri Quran", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif;
+}
+:root[data-tema="gelap"] {
+    --latar: #07201a; --kertas: #0e2d23; --teks: #eee6d0; --teks-lembut: #a5b4a4;
+    --hijau: #86c9a6; --hijau-tua: #a5dcc0; --emas: #d9b86c; --garis: #24473a;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-tema="terang"]) {
+        --latar: #07201a; --kertas: #0e2d23; --teks: #eee6d0; --teks-lembut: #a5b4a4;
+        --hijau: #86c9a6; --hijau-tua: #a5dcc0; --emas: #d9b86c; --garis: #24473a;
+    }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+:root[data-tema="terang"] { color-scheme: light; }
+:root[data-tema="gelap"] { color-scheme: dark; }
+body { margin: 0; background: var(--latar); color: var(--teks); font-family: var(--font-ui); line-height: 1.5; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+a { color: var(--hijau); text-decoration: none; font-weight: 700; }
+:focus-visible { outline: 3px solid var(--emas); outline-offset: 2px; }
+
+.header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; background: var(--latar); border-bottom: 1px solid var(--garis); }
+.alat { display: flex; gap: 6px; }
+.btn-alat { min-width: 40px; height: 40px; padding: 0 10px; border: 1px solid var(--garis); border-radius: 8px; background: var(--kertas); color: var(--teks); font: inherit; font-weight: 700; cursor: pointer; }
+.btn-alat[aria-pressed="true"] { background: var(--hijau); color: #fff; border-color: var(--hijau); }
+
+main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { text-align: center; font-size: 1.6rem; margin: 8px 0 16px; }
+
+.kontrol { display: grid; gap: 10px; }
+select { width: 100%; height: 46px; padding: 0 10px; border: 1px solid var(--garis); border-radius: 8px; background: var(--kertas); color: var(--teks); font: inherit; }
+.segmen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+
+.judul-surah { margin: 22px 0 6px; padding: 10px 14px; border-top: 2px solid var(--emas); border-bottom: 2px solid var(--emas); text-align: center; color: var(--hijau-tua); }
+.judul-surah .nama-arab { font-family: var(--font-arab); font-size: 2rem; line-height: 1.8; }
+.judul-surah small { display: block; color: var(--teks-lembut); }
+
+.sumber { text-align: center; color: var(--teks-lembut); font-size: .9rem; margin: 6px 0 0; }
+
+.ayat { margin-top: 14px; padding: 18px 20px; background: var(--kertas); border: 1px solid var(--garis); border-radius: 12px; }
+.arab { direction: rtl; text-align: right; font-family: var(--font-arab); font-size: var(--ukuran-arab); line-height: 2.5; margin: 0; }
+.nomor-ayat { display: inline-flex; align-items: center; justify-content: center; min-width: 1.7em; height: 1.7em; margin: 0 .25em; padding: 0 .15em; border: 1.5px solid var(--emas); border-radius: 50%; color: var(--emas); font-family: var(--font-ui); font-size: .5em; font-weight: 700; line-height: 1; vertical-align: middle; }
+.tafsir { margin: 8px 0 0; padding-top: 10px; border-top: 1px dashed var(--garis); font-size: 1.05rem; line-height: 1.75; white-space: pre-line; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--hijau); font-weight: 700; }
+details .tafsir { border-top: 0; padding-top: 4px; }
+
+.status { text-align: center; padding: 50px 10px; color: var(--teks-lembut); }
+.muat-lagi { display: block; margin: 20px auto 0; }
+button.utama { background: var(--hijau); color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+:root[data-tema="gelap"] button.utama { color: #10170f; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="terang"]) button.utama { color: #10170f; } }
+
+@media (max-width: 600px) {
+    .header { padding: 10px 14px; }
+    main { padding: 16px 12px 40px; }
+    .ayat { padding: 14px; }
+}
+.label-kecil { margin: 12px 0 0; color: var(--emas); font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.arti { margin: 4px 0 0; font-size: 1.05rem; line-height: 1.7; }
+.tafsir-arab { direction: rtl; text-align: right; margin: 4px 0 0; font-family: var(--font-arab); font-size: calc(var(--ukuran-arab) * .78); line-height: 2.3; }
+.ayat .tafsir { border-top: 0; padding-top: 0; margin-top: 4px; }
+.sembunyi-indo .indo { display: none; }
+:root[data-tema="gelap"] .btn-alat[aria-pressed="true"] { color: #07201a; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="terang"]) .btn-alat[aria-pressed="true"] { color: #07201a; } }
+</style>
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html">← Nūra Qur`an</a>
+    <div class="alat" role="group" aria-label="Pengaturan tampilan">
+        <button class="btn-alat" id="btn-kecil" aria-label="Perkecil huruf">A−</button>
+        <button class="btn-alat" id="btn-besar" aria-label="Perbesar huruf">A+</button>
+        <button class="btn-alat" id="btn-tema" aria-label="Ganti tema terang atau gelap">Tema</button>
+    </div>
+</header>
+
+<main>
+    <h1>Tafsir Al-Qur’an</h1>
+
+    <div class="kontrol">
+        <select id="pilih-surah" aria-label="Pilih surah"><option>Memuat daftar surah...</option></select>
+        <div class="segmen" role="group" aria-label="Pilih tafsir">
+            <button class="btn-alat" id="btn-jalalayn" aria-pressed="true">Tafsir Jalalain</button>
+            <button class="btn-alat" id="btn-muyassar" aria-pressed="false">Tafsir Al-Muyassar</button>
+            <button class="btn-alat" id="btn-waseet" aria-pressed="false">Tafsir Al-Waseet</button>
+            <button class="btn-alat" id="btn-kemenag" aria-pressed="false">Tafsir Kemenag</button>
+        </div>
+        <button class="btn-alat" id="btn-arti" aria-pressed="true">Tampilkan arti Indonesia</button>
+    </div>
+
+    <div id="isi" aria-live="polite"></div>
+</main>
+
+<script>
+(function () {
+    const BATCH = 15;
+    const SUMBER = {
+        jalalayn: { nama: "Tafsir Jalalain", ket: "Tafsir karya Jalaluddin Al-Mahalli dan Jalaluddin As-Suyuthi, disertai terjemah tafsirnya dalam bahasa Indonesia.", edisi: ["ar.jalalayn", "id.jalalayn"] },
+        muyassar: { nama: "Tafsir Al-Muyassar", ket: "Tafsir ringkas berbahasa Arab sederhana, disusun tim ulama dan diterbitkan Mujamma’ Malik Fahd, Madinah.", edisi: ["ar.muyassar"] },
+        waseet: { nama: "Al-Tafsir Al-Waseet", ket: "Tafsir karya Syekh Muhammad Sayyid Thanthawi (Al-Azhar).", edisi: ["ar.waseet"] },
+        kemenag: { nama: "Tafsir Kemenag", ket: "Tafsir resmi Kementerian Agama RI dalam bahasa Indonesia. Tersedia versi ringkas, dan tafsir lengkapnya bisa dibuka.", asal: "quran.kemenag.go.id, lewat api.quran.gading.dev", edisi: [], ambil: ambilKemenag }
+    };
+    const el = {
+        isi: document.getElementById("isi"),
+        surah: document.getElementById("pilih-surah"),
+        jalalayn: document.getElementById("btn-jalalayn"),
+        kemenag: document.getElementById("btn-kemenag"),
+        waseet: document.getElementById("btn-waseet"),
+        muyassar: document.getElementById("btn-muyassar"),
+        arti: document.getElementById("btn-arti")
+    };
+    const state = { surah: 1, sumber: "jalalayn", data: null, tampil: 0, arti: true };
+    const cache = new Map();
+    let permintaan = 0;
+
+    function simpan(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+    function baca(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function buat(tag, kelas, teks) {
+        const n = document.createElement(tag);
+        if (kelas) n.className = kelas;
+        if (teks !== undefined) n.textContent = teks;
+        return n;
+    }
+    function angkaArab(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+
+    async function json(url) {
+        const r = await fetch(url);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+    }
+
+    /* Sumber data */
+    async function ambilTafsir(n, kunci) {
+        const edisi = SUMBER[kunci].edisi;
+        const h = await json("https://api.alquran.cloud/v1/surah/" + n + "/editions/quran-uthmani,id.indonesian," + edisi.join(","));
+        if (h.code !== 200) throw new Error("Data tidak tersedia");
+        const arab = h.data[0], arti = h.data[1], tafsirAr = h.data[2], tafsirId = h.data[3];
+        return {
+            nama: arab.name, latin: arab.englishName, jumlah: arab.numberOfAyahs,
+            ayat: arab.ayahs.map(function (a, i) {
+                let teks = a.text;
+                if (a.numberInSurah === 1 && n !== 1 && n !== 9) teks = teks.split(" ").slice(4).join(" ");
+                return {
+                    no: a.numberInSurah, arab: teks, arti: arti.ayahs[i].text,
+                    tafsirAr: tafsirAr.ayahs[i].text,
+                    tafsirId: tafsirId ? tafsirId.ayahs[i].text : ""
+                };
+            })
+        };
+    }
+
+    async function ambilKemenag(n) {
+        try {
+            const tersimpan = localStorage.getItem("tafsir:kemenag:" + n);
+            if (tersimpan) return JSON.parse(tersimpan);
+        } catch (e) {}
+        const h = await json("https://api.quran.gading.dev/surah/" + n);
+        const d = h.data;
+        const hasil = {
+            nama: d.name.long, latin: d.name.transliteration.id, jumlah: d.numberOfVerses,
+            ayat: d.verses.map(function (v) {
+                return { no: v.number.inSurah, arab: v.text.arab, arti: v.translation.id, tafsirId: v.tafsir.id.short, panjang: v.tafsir.id.long, utama: true };
+            })
+        };
+        try {
+            const teks = JSON.stringify(hasil);
+            if (teks.length < 1500000) localStorage.setItem("tafsir:kemenag:" + n, teks);
+        } catch (e) {}
+        return hasil;
+    }
+
+    /* Tampilan */
+    function tampilStatus(teks, ulang) {
+        el.isi.innerHTML = "";
+        const k = buat("div", "status");
+        k.appendChild(buat("p", "", teks));
+        if (ulang) {
+            const b = buat("button", "utama", "Coba lagi");
+            b.addEventListener("click", muat);
+            k.appendChild(b);
+        }
+        el.isi.appendChild(k);
+    }
+
+    function tambahAyat(daftar, wadah) {
+        const akhir = Math.min(state.tampil + BATCH, state.data.ayat.length);
+        for (let i = state.tampil; i < akhir; i++) {
+            const a = state.data.ayat[i];
+            const kartu = buat("article", "ayat");
+            const arab = buat("p", "arab");
+            arab.lang = "ar";
+            arab.appendChild(document.createTextNode(a.arab + " "));
+            arab.appendChild(buat("span", "nomor-ayat", angkaArab(a.no)));
+            kartu.appendChild(arab);
+            function tambah(label, node, indo) {
+                const l = buat("p", "label-kecil" + (indo ? " indo" : ""), label);
+                if (indo) node.classList.add("indo");
+                kartu.appendChild(l);
+                kartu.appendChild(node);
+            }
+            tambah("Arti ayat", buat("p", "arti", a.arti), true);
+            if (a.tafsirAr !== undefined) {
+                const ta = buat("p", "tafsir-arab", a.tafsirAr || "التفسير غير متوفر لهذه الآية.");
+                ta.lang = "ar";
+                tambah("Tafsir", ta, false);
+            }
+            if (a.tafsirId) tambah(a.utama ? "Tafsir" : "Terjemah tafsir", buat("p", "tafsir", a.tafsirId), !a.utama);
+            if (a.panjang && a.panjang !== a.tafsirId) {
+                const det = buat("details");
+                det.appendChild(buat("summary", "", "Tafsir lengkap"));
+                det.appendChild(buat("p", "tafsir", a.panjang));
+                kartu.appendChild(det);
+            }
+            wadah.appendChild(kartu);
+        }
+        state.tampil = akhir;
+    }
+
+    function render() {
+        const d = state.data;
+        el.isi.innerHTML = "";
+        const judul = buat("div", "judul-surah");
+        judul.appendChild(buat("span", "nama-arab", d.nama));
+        judul.appendChild(buat("small", "", state.surah + ". " + d.latin + ", " + d.jumlah + " ayat"));
+        el.isi.appendChild(judul);
+        el.isi.appendChild(buat("p", "sumber", SUMBER[state.sumber].nama + ". " + SUMBER[state.sumber].ket + " Sumber data: " + (SUMBER[state.sumber].asal || "alquran.cloud") + "."));
+
+        const wadah = buat("div");
+        el.isi.appendChild(wadah);
+        state.tampil = 0;
+        tambahAyat(null, wadah);
+
+        const tombol = buat("button", "utama muat-lagi");
+        function perbarui() {
+            const sisa = d.ayat.length - state.tampil;
+            tombol.hidden = sisa <= 0;
+            tombol.textContent = "Muat " + Math.min(BATCH, sisa) + " ayat berikutnya (sisa " + sisa + ")";
+        }
+        tombol.addEventListener("click", function () { tambahAyat(null, wadah); perbarui(); });
+        perbarui();
+        el.isi.appendChild(tombol);
+    }
+
+    async function muat() {
+        const id = ++permintaan;
+        const kunci = state.sumber + state.surah;
+        try {
+            if (!cache.has(kunci)) {
+                tampilStatus("Sedang memuat tafsir...");
+                cache.set(kunci, await (SUMBER[state.sumber].ambil || ambilTafsir)(state.surah, state.sumber));
+            }
+            if (id !== permintaan) return;
+            state.data = cache.get(kunci);
+            render();
+            window.scrollTo({ top: 0 });
+        } catch (e) {
+            if (id !== permintaan) return;
+            tampilStatus("Tafsir belum dapat dimuat. Periksa koneksi internet, lalu coba lagi." + (state.sumber === "kemenag" ? " Layanan data Tafsir Kemenag membatasi jumlah permintaan per pengguna. Jika masih gagal, coba lagi beberapa menit lagi." : ""), true);
+        }
+    }
+
+    function pilihSurah(n) {
+        state.surah = n;
+        el.surah.value = n;
+        try { history.replaceState(null, "", "#" + n); } catch (e) {}
+        muat();
+    }
+
+    function pilihSumber(s) {
+        state.sumber = s;
+        simpan("tafsir:sumber", s);
+        Object.keys(SUMBER).forEach(function (k) { el[k].setAttribute("aria-pressed", k === s); });
+        
+        muat();
+    }
+
+    /* Pengaturan tampilan (berbagi dengan halaman mushaf) */
+    function setUkuran(u) {
+        u = Math.min(46, Math.max(20, u));
+        document.documentElement.style.setProperty("--ukuran-arab", u + "px");
+        simpan("quran:ukuran", u);
+        return u;
+    }
+    let ukuran = parseInt(baca("quran:ukuran"), 10) || 28;
+    setUkuran(ukuran);
+    document.getElementById("btn-kecil").addEventListener("click", function () { ukuran = setUkuran(ukuran - 2); });
+    document.getElementById("btn-besar").addEventListener("click", function () { ukuran = setUkuran(ukuran + 2); });
+
+    let tema = baca("quran:tema");
+    if (tema === "terang" || tema === "gelap") document.documentElement.setAttribute("data-tema", tema); else tema = "";
+    document.getElementById("btn-tema").addEventListener("click", function () {
+        const gelap = tema ? tema === "gelap" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        tema = gelap ? "terang" : "gelap";
+        document.documentElement.setAttribute("data-tema", tema);
+        simpan("quran:tema", tema);
+    });
+
+    el.jalalayn.addEventListener("click", function () { pilihSumber("jalalayn"); });
+    el.waseet.addEventListener("click", function () { pilihSumber("waseet"); });
+    el.kemenag.addEventListener("click", function () { pilihSumber("kemenag"); });
+    el.muyassar.addEventListener("click", function () { pilihSumber("muyassar"); });
+    function setArti(a) {
+        state.arti = a;
+        el.arti.setAttribute("aria-pressed", a);
+        document.body.classList.toggle("sembunyi-indo", !a);
+        simpan("tafsir:arti", a);
+    }
+    el.arti.addEventListener("click", function () { setArti(!state.arti); });
+    setArti(baca("tafsir:arti") !== "false");
+    el.surah.addEventListener("change", function () { pilihSurah(parseInt(el.surah.value, 10)); });
+    window.addEventListener("hashchange", function () {
+        const n = parseInt(location.hash.slice(1), 10);
+        if (n >= 1 && n <= 114 && n !== state.surah) pilihSurah(n);
+    });
+
+    /* Mulai */
+    async function mulai() {
+        const sumber = baca("tafsir:sumber");
+        if (SUMBER[sumber]) state.sumber = sumber;
+        
+        
+
+        const n = parseInt(location.hash.slice(1), 10);
+        state.surah = n >= 1 && n <= 114 ? n : 1;
+
+        try {
+            const h = await json("https://api.alquran.cloud/v1/surah");
+            el.surah.innerHTML = "";
+            h.data.forEach(function (s) {
+                const o = buat("option", "", s.number + ". " + s.englishName + " (" + s.name + ")");
+                o.value = s.number;
+                el.surah.appendChild(o);
+            });
+        } catch (e) {
+            el.surah.innerHTML = "";
+            for (let i = 1; i <= 114; i++) {
+                const o = buat("option", "", "Surah " + i);
+                o.value = i;
+                el.surah.appendChild(o);
+            }
+        }
+        try {
+            const e = await json("https://api.alquran.cloud/v1/edition");
+            const ada = e.data.map(function (x) { return x.identifier; });
+            Object.keys(SUMBER).forEach(function (k) {
+                el[k].hidden = !SUMBER[k].edisi.every(function (id) { return ada.indexOf(id) !== -1; });
+            });
+        } catch (err) {}
+        const tersedia = Object.keys(SUMBER).filter(function (k) { return !el[k].hidden; });
+        if (tersedia.length && tersedia.indexOf(state.sumber) === -1) state.sumber = tersedia[0];
+        Object.keys(SUMBER).forEach(function (k) { el[k].setAttribute("aria-pressed", k === state.sumber); });
+        el.surah.value = state.surah;
+        muat();
+    }
+    mulai();
+})();
+</script>
+</body>
+</html>

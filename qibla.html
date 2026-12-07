@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nūra Qur`an">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#06201a">
+<title>Arah Kiblat | Nūra Qur`an</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root { --emas:#d9b86c; --gading:#f1ead6; --redup:#a9b8a8; --garis:rgba(217,184,108,.28); }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; color:var(--gading); font-family:"Segoe UI",Arial,sans-serif; line-height:1.6;
+  background:radial-gradient(circle at 15% -8%,#14503b 0,transparent 46%),linear-gradient(180deg,#06201a,#051812);
+  padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px)); }
+a { color:var(--emas); font-weight:700; text-decoration:none; }
+button, a { touch-action:manipulation; }
+main { max-width:520px; margin:0 auto; }
+h1 { margin:14px 0 2px; text-align:center; font-family:"Cormorant Garamond",Georgia,serif; font-size:38px; color:var(--emas); }
+.sub { margin:0 0 14px; text-align:center; color:var(--redup); }
+.kompas { position:relative; width:min(86vw,340px); aspect-ratio:1; margin:8px auto; border-radius:50%; transition:box-shadow .3s; }
+.kompas.tepat { box-shadow:0 0 0 4px #3fbf7f, 0 0 40px rgba(63,191,127,.55); }
+.kompas svg { width:100%; height:100%; display:block; }
+#dial { transition:transform .12s linear; transform-origin:150px 150px; }
+.info { margin-top:12px; padding:14px 16px; border-radius:16px; background:linear-gradient(180deg,#0e3023,#0a251b); border:1px solid var(--garis); }
+.info p { margin:4px 0; }
+.besar { font-size:26px; font-weight:800; color:var(--emas); text-align:center; }
+.status { text-align:center; font-weight:700; min-height:26px; }
+.status.ok { color:#6fe0a5; }
+.btn { display:inline-block; width:100%; margin-top:10px; padding:13px 16px; border:2px solid #c9a24b; border-radius:999px; background:linear-gradient(135deg,#e6c878,#c9a24b); color:#06201a; font:inherit; font-weight:700; text-align:center; cursor:pointer; }
+.btn.sek { background:transparent; color:var(--emas); }
+.catatan { margin-top:14px; font-size:13px; color:var(--redup); }
+.catatan ul { margin:6px 0 0; padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+    <a href="index.html">← Nūra Qur`an</a>
+    <h1>Arah Kiblat</h1>
+    <p class="sub">Menuju Ka’bah di Makkah</p>
+
+    <div class="kompas" id="kompas">
+        <svg viewBox="0 0 300 300" role="img" aria-label="Kompas arah kiblat">
+            <circle cx="150" cy="150" r="146" fill="#0a2d22" stroke="#d9b86c" stroke-width="2"/>
+            <g id="dial">
+                <g id="tanda"></g>
+                <text x="150" y="44" text-anchor="middle" fill="#f1ead6" font-size="20" font-weight="700">U</text>
+                <text x="262" y="157" text-anchor="middle" fill="#a9b8a8" font-size="16">T</text>
+                <text x="150" y="272" text-anchor="middle" fill="#a9b8a8" font-size="16">S</text>
+                <text x="38" y="157" text-anchor="middle" fill="#a9b8a8" font-size="16">B</text>
+                <g id="penanda-kiblat">
+                    <line x1="150" y1="150" x2="150" y2="62" stroke="#d9b86c" stroke-width="2" stroke-dasharray="4 5"/>
+                    <rect x="136" y="38" width="28" height="28" rx="3" fill="#111"/>
+                    <rect x="136" y="46" width="28" height="5" fill="#d9b86c"/>
+                </g>
+            </g>
+            <polygon points="150,2 140,22 160,22" fill="#f1ead6"/>
+            <circle cx="150" cy="150" r="6" fill="#d9b86c"/>
+        </svg>
+    </div>
+
+    <p class="status" id="status">Memuat lokasi...</p>
+
+    <div class="info">
+        <p class="besar" id="derajat">--°</p>
+        <p style="text-align:center" id="arah"></p>
+        <p style="text-align:center;color:var(--redup)" id="jarak"></p>
+        <p style="text-align:center;font-weight:700" id="lokasi"></p>
+    </div>
+
+    <button class="btn" id="btn-kompas" type="button">🧭 Aktifkan kompas HP</button>
+    <button class="btn sek" id="btn-lokasi" type="button">📍 Pakai lokasi saya</button>
+
+    <div class="catatan">
+        <b>Agar kompas akurat:</b>
+        <ul>
+            <li>Pegang HP mendatar (sejajar tanah) dan jauhkan dari logam atau magnet.</li>
+            <li>Gerakkan HP membentuk angka 8 beberapa kali untuk mengkalibrasi.</li>
+            <li>Putar badan hingga Ka’bah di atas lingkaran bertemu penunjuk putih. Lingkaran akan menyala hijau saat tepat.</li>
+            <li>Jika tidak ada sensor kompas (misalnya di laptop), gunakan derajat di atas dari arah utara.</li>
+            <li>Cocokkan dengan arah kiblat masjid setempat bila memungkinkan.</li>
+        </ul>
+    </div>
+</main>
+
+<script>
+(function () {
+    const KAABAH = { lat: 21.4225, lng: 39.8262 };
+    const DEFAULT = { lat: -7.848, lng: 112.0178, nama: "Kediri (lokasi perkiraan)" };
+    const $ = function (id) { return document.getElementById(id); };
+    function baca(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+    function tulis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+    let lok = baca("sholat:lokasi", DEFAULT);
+    let kiblat = 0, heading = null, aktif = false, tepatSebelum = false;
+    let timerSensor = null;
+
+    const rad = function (d) { return d * Math.PI / 180; };
+    function hitung() {
+        const p1 = rad(lok.lat), p2 = rad(KAABAH.lat), dl = rad(KAABAH.lng - lok.lng);
+        const y = Math.sin(dl) * Math.cos(p2);
+        const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+        kiblat = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+        const dp = p2 - p1;
+        const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+        const km = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        const mataAngin = ["Utara", "Timur Laut", "Timur", "Tenggara", "Selatan", "Barat Daya", "Barat", "Barat Laut"];
+        $("derajat").textContent = kiblat.toFixed(1).replace(".", ",") + "° dari Utara";
+        $("arah").textContent = "Arah " + mataAngin[Math.round(kiblat / 45) % 8] + " (diukur searah jarum jam dari utara)";
+        $("jarak").textContent = "Jarak ke Ka’bah sekitar " + Math.round(km).toLocaleString("id-ID") + " km";
+        $("lokasi").textContent = "📍 " + lok.nama;
+        $("penanda-kiblat").setAttribute("transform", "rotate(" + kiblat.toFixed(1) + " 150 150)");
+        gambar();
+    }
+
+    function gambar() {
+        if (heading === null) {
+            $("dial").setAttribute("transform", "rotate(0 150 150)");
+            $("kompas").classList.remove("tepat");
+            return;
+        }
+        $("dial").setAttribute("transform", "rotate(" + (-heading).toFixed(1) + " 150 150)");
+        const beda = ((kiblat - heading + 540) % 360) - 180;
+        const tepat = Math.abs(beda) <= 4;
+        $("kompas").classList.toggle("tepat", tepat);
+        const s = $("status");
+        s.className = "status" + (tepat ? " ok" : "");
+        s.textContent = tepat ? "✓ Arah perangkat sudah menghadap kiblat" : "Putar perangkat ke " + (beda > 0 ? "kanan" : "kiri") + " sekitar " + Math.round(Math.abs(beda)) + "°";
+        if (tepat && !tepatSebelum) { try { if (navigator.vibrate) navigator.vibrate(150); } catch (e) {} }
+        tepatSebelum = tepat;
+    }
+
+    function tanda() {
+        let h = "";
+        for (let d = 0; d < 360; d += 10) {
+            const besar = d % 90 === 0, sedang = d % 30 === 0;
+            const y2 = besar ? 24 : sedang ? 20 : 15;
+            h += '<line x1="150" y1="6" x2="150" y2="' + y2 + '" stroke="' + (besar ? "#d9b86c" : "#6f8f7f") + '" stroke-width="' + (besar ? 2.4 : 1.2) + '" transform="rotate(' + d + ' 150 150)"/>';
+        }
+        $("tanda").innerHTML = h;
+    }
+
+    function sudutLayar() {
+        if (screen.orientation && typeof screen.orientation.angle === "number") return screen.orientation.angle;
+        return typeof window.orientation === "number" ? window.orientation : 0;
+    }
+
+    function terimaArah(e) {
+        let h = null;
+        if (typeof e.webkitCompassHeading === "number") {
+            h = e.webkitCompassHeading;
+        } else if (e.type === "deviceorientationabsolute" || e.absolute === true) {
+            if (typeof e.alpha === "number") h = 360 - e.alpha;
+        }
+        if (h === null || !Number.isFinite(h)) return;
+        h = (h + sudutLayar() + 360) % 360;
+        if (heading === null) heading = h;
+        else {
+            const selisih = ((h - heading + 540) % 360) - 180;
+            heading = (heading + selisih * 0.25 + 360) % 360;
+        }
+        aktif = true;
+        clearTimeout(timerSensor);
+        $("btn-kompas").textContent = "🧭 Kompas aktif";
+        gambar();
+    }
+
+    async function nyalakanKompas() {
+        const status = $("status");
+        if (!("DeviceOrientationEvent" in window)) {
+            status.textContent = "Kompas langsung tidak didukung perangkat/browser ini. Derajat kiblat tetap bisa digunakan.";
+            return;
+        }
+        try {
+            if (typeof DeviceOrientationEvent.requestPermission === "function") {
+                const izin = await DeviceOrientationEvent.requestPermission();
+                if (izin !== "granted") {
+                    status.textContent = "Izin sensor belum diberikan. Izinkan akses gerakan/orientasi di browser.";
+                    return;
+                }
+            }
+            heading = null;
+            aktif = false;
+            tepatSebelum = false;
+            $("kompas").classList.remove("tepat");
+            status.className = "status";
+            status.textContent = "Meminta data sensor kompas...";
+            window.removeEventListener("deviceorientation", terimaArah, true);
+            window.removeEventListener("deviceorientationabsolute", terimaArah, true);
+            window.addEventListener("deviceorientation", terimaArah, true);
+            window.addEventListener("deviceorientationabsolute", terimaArah, true);
+            timerSensor = setTimeout(function () {
+                if (!aktif) {
+                    status.textContent = "Sensor tidak mengirim arah kompas. Coba browser/perangkat lain; derajat kiblat tetap tersedia.";
+                    $("btn-kompas").textContent = "🧭 Coba aktifkan kompas lagi";
+                }
+            }, 5000);
+        } catch (e) {
+            status.textContent = "Akses sensor ditolak atau tidak tersedia. Pastikan situs dibuka melalui HTTPS dan izinkan akses sensor.";
+        }
+    }
+
+    function pakaiLokasi() {
+        if (!navigator.geolocation) {
+            $("status").textContent = "Browser ini tidak mendukung GPS/lokasi. Perhitungan memakai lokasi tersimpan.";
+            return;
+        }
+        if (!window.isSecureContext && location.hostname !== "localhost") {
+            $("status").textContent = "Untuk mengakses lokasi, buka website melalui HTTPS. Saat ini masih memakai " + lok.nama + ".";
+            return;
+        }
+        $("status").className = "status";
+        $("status").textContent = "Meminta izin lokasi perangkat...";
+        navigator.geolocation.getCurrentPosition(function (p) {
+            lok = { lat: p.coords.latitude, lng: p.coords.longitude, nama: "Lokasi perangkat" };
+            tulis("sholat:lokasi", lok);
+            $("status").textContent = "Lokasi berhasil diperbarui.";
+            hitung();
+        }, function (err) {
+            let pesan = "Lokasi tidak dapat diakses.";
+            if (err.code === 1) pesan = "Izin lokasi ditolak. Izinkan lokasi pada pengaturan browser.";
+            else if (err.code === 2) pesan = "Lokasi perangkat tidak tersedia. Periksa GPS atau koneksi internet.";
+            else if (err.code === 3) pesan = "Pencarian lokasi terlalu lama. Coba lagi.";
+            $("status").textContent = pesan + " Perhitungan tetap memakai " + lok.nama + ".";
+        }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    }
+
+    $("btn-kompas").addEventListener("click", nyalakanKompas);
+    $("btn-lokasi").addEventListener("click", pakaiLokasi);
+    tanda();
+    hitung();
+    if (!window.isSecureContext && location.hostname !== "localhost") {
+        $("status").textContent = "Mode pratinjau: lokasi dan kompas mungkin belum tersedia. Gunakan HTTPS saat website dipublikasikan.";
+    } else {
+        $("status").textContent = "Tekan ‘Pakai lokasi saya’ untuk menghitung arah sesuai posisi perangkat.";
+    }
+})();
+</script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { navigator.serviceWorker.register("sw.js").catch(function () {}); }</script>
+</body>
+</html>
