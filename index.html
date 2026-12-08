@@ -1061,9 +1061,12 @@ tampilkanSurah();
         tampilkanStatusSupabase("Mendaftarkan akun...");
 
         const hasil = await supabaseClient.auth.signUp({
-            email: email,
-            password: password
-        });
+    email: email,
+    password: password,
+    options: {
+        emailRedirectTo: "https://bintirobiatul-program.github.io/nura-quran/"
+    }
+});
 
         if (hasil.error) {
             tampilkanStatusSupabase("Pendaftaran gagal: " + hasil.error.message, true);
