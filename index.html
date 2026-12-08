@@ -573,9 +573,30 @@ dialog .dlg-aksi .sekunder { color: var(--emas); }
                 <p>Temukan arah kiblat dengan kompas digital dan lokasi perangkatmu.</p>
             </a>
         
+    
     </div>
 </section>
+          
+            <section id="catatan-pribadi" style="grid-column:1/-1;display:none;">
+                <h2>Catatan Pribadi</h2>
+                <p>Catatan kecil untuk menemani proses belajar dan memperbaiki diri.</p>
+                <textarea id="isi-catatan" rows="3"
+                    placeholder="Tulis catatanmu di sini..."
+                    style="style="width:100%;box-sizing:border-box;min-height:70px;max-height:140px;padding:14px;border-radius:14px;border:1px solid #c9a24b;background:#0f3326;color:#f3dd9c;font:inherit;";"></textarea>
+                <button id="simpan-catatan" type="button"
+                    style="margin-top:10px;padding:10px 16px;border:0;border-radius:999px;background:#c9a24b;color:#082d22;font-weight:700;">
+                    Simpan Catatan
+                </button>
+                <p id="status-catatan"></p>
+            </section>
 
+            <section style="grid-column:1/-1;min-height:0;padding:10px 14px;border-left:1px solid #c9a24b;background:rgba(217,184,108,.10);border-radius:8px;">
+                <p style="margin:0;line-height:1.7;">
+                    Kami mohon maaf apabila Nūra Qur’an masih memiliki banyak kekurangan.
+                    Terima kasih telah bersabar dan ikut menjadi bagian dari proses perbaikannya.
+                    Insyaallah kedepannya akan selalu ada perkembangannya 
+                </p>
+            </section>
 
 <section id="alquran" style="display: none;">
     <a class="kembali-beranda" href="#beranda">← Beranda</a>
@@ -1147,6 +1168,80 @@ tampilkanSurah();
             await window.ambilTargetDariSupabase();
         }
     });
+</script>
+<script>
+(function () {
+    const kotak = document.getElementById("isi-catatan");
+    const tombol = document.getElementById("simpan-catatan");
+    const status = document.getElementById("status-catatan");
+    const KUNCI_CATATAN = "catatan:v1";
+
+    function tampilkanCatatanLokal() {
+        if (kotak) kotak.value = localStorage.getItem(KUNCI_CATATAN) || "";
+    }
+
+    window.ambilCatatanDariSupabase = async function () {
+        try {
+            const sesi = await supabaseClient.auth.getSession();
+            const user = sesi.data.session && sesi.data.session.user;
+            if (!user) return;
+
+            const hasil = await supabaseClient
+                .from("user_targets")
+                .select("targets")
+                .eq("user_id", user.id)
+                .maybeSingle();
+
+            if (hasil.data && hasil.data.targets && kotak) {
+                const catatan = hasil.data.targets.catatan || "";
+                kotak.value = catatan;
+                localStorage.setItem(KUNCI_CATATAN, catatan);
+            }
+        } catch (e) {
+            console.error("Catatan gagal dimuat:", e);
+        }
+    };
+
+    tampilkanCatatanLokal();
+
+    if (tombol) tombol.addEventListener("click", async function () {
+        const isi = kotak.value.trim();
+        localStorage.setItem(KUNCI_CATATAN, isi);
+        status.textContent = "Menyimpan catatan...";
+
+        const sesi = await supabaseClient.auth.getSession();
+        const user = sesi.data.session && sesi.data.session.user;
+
+        if (!user) {
+            status.textContent = "Tersimpan di perangkat ini. Masuk untuk menyinkronkan.";
+            return;
+        }
+
+        const baca = await supabaseClient
+            .from("user_targets")
+            .select("targets")
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+        const targets = baca.data && baca.data.targets ? baca.data.targets : {};
+        targets.catatan = isi;
+
+        const hasil = await supabaseClient
+            .from("user_targets")
+            .upsert({
+                user_id: user.id,
+                targets: targets,
+                updated_at: new Date().toISOString()
+            }, {
+                onConflict: "user_id"
+            });
+
+        status.textContent = hasil.error
+            ? "Catatan gagal disinkronkan: " + hasil.error.message
+            : "Catatan berhasil disimpan dan disinkronkan.";
+    });
+})();
+
 </script>
 </body>
 </html>
