@@ -162,7 +162,7 @@
 
 
 /* TARGET HARIAN */
-.target-harian { position: relative; overflow: hidden; margin-top: 30px; padding: 26px; border-radius: 24px; color: #fff;
+.target-harian { position: relative; overflow: hidden; margin-top: 0px; padding: 26px; border-radius: 24px; color: #fff;
     background: radial-gradient(circle at 12% 0%, rgba(232,201,122,.28), transparent 45%), radial-gradient(circle at 100% 100%, rgba(255,255,255,.12), transparent 40%), linear-gradient(135deg, #245c3a, #17402a);
     box-shadow: 0 12px 32px rgba(36,92,58,.28); }
 .target-harian::before { content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none;
@@ -356,10 +356,19 @@ dialog .dlg-aksi .sekunder { color: var(--emas); }
 #isi-surah hr { border: 0; border-top: 1px solid var(--garis-emas); }
 @media (max-width: 700px) { .hero-baru h1 { font-size: 34px; } .brand-nama { font-size: 28px; } .teks-arab { font-size: 26px; } }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const SUPABASE_URL = "https://khtllnzwgqzdcnlvuhrz.supabase.co";
+    const SUPABASE_PUBLIC_KEY = "sb_publishable_FUxLC-QkHQDMtp0iT3bRNg_xgj4Ixd1";
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLIC_KEY
+    );
+</script>
 </head>
 
 <body>
-
     
 
     
@@ -421,6 +430,36 @@ dialog .dlg-aksi .sekunder { color: var(--emas); }
         <p class="sp-sumber">Perhitungan memakai metode Kemenag RI (sumber data aladhan.com). Cocokkan dengan jadwal masjid setempat.</p>
     </div>
 
+<section id="supabase-login" style="max-width:520px;min-height:0;padding-top:0;margin:0 auto;">
+  <details>
+        <summary style="cursor:pointer;padding:14px 18px;border-radius:999px;background:#c9a24b;color:#082d22;font-weight:700;text-align:center;list-style:none;">
+            Sinkronisasi Target
+        </summary>
+        <div style="margin-top:12px;padding:20px;border:1px solid #c9a24b;border-radius:16px;background:#0f3326;color:#f3dd9c;">
+            <h2 style="margin-top:0;color:#f3dd9c;">Sinkronisasi Target</h2>
+
+            <label for="email-supabase">Email</label>
+            <input id="email-supabase" type="email" placeholder="Email"
+                style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border-radius:8px;">
+
+            <label for="password-supabase">Kata sandi</label>
+            <input id="password-supabase" type="password" placeholder="Kata sandi (min. 6 karakter)"
+                style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border-radius:8px;">
+
+            <button id="btn-masuk-supabase" type="button"
+                style="padding:10px 16px;margin-right:8px;border:1px solid #c9a24b;border-radius:999px;background:transparent;color:#f3dd9c;font-weight:700;">
+                Masuk
+            </button>
+
+            <button id="btn-daftar-supabase" type="button"
+                style="padding:10px 16px;border:0;border-radius:999px;background:#c9a24b;color:#082d22;font-weight:700;">
+                Buat akun
+            </button>
+
+            <p id="status-supabase"></p>
+        </div>
+    </details>
+</section>
     <div class="target-harian">
         <div class="th-kepala">
             <div>
@@ -645,7 +684,63 @@ sesuaikanBagian();
     } catch (e) {}
     let baru = null;
 
-    function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(T)); } catch (e) {} }
+function simpan() {
+    try {
+        localStorage.setItem(KUNCI, JSON.stringify(T));
+        sinkronkanTargetKeSupabase();
+    } catch (e) {}
+}    async function sinkronkanTargetKeSupabase() {
+    try {
+        const sesi = await supabaseClient.auth.getSession();
+        const user = sesi.data.session && sesi.data.session.user;
+
+        if (!user) return;
+
+        const hasil = await supabaseClient
+            .from("user_targets")
+            .upsert({
+                user_id: user.id,
+                targets: T,
+                updated_at: new Date().toISOString()
+            }, {
+                onConflict: "user_id"
+            });
+
+        if (hasil.error) {
+            console.error("Sinkronisasi gagal:", hasil.error.message);
+        }
+    } catch (e) {
+        console.error("Sinkronisasi gagal:", e);
+    }
+}
+window.ambilTargetDariSupabase = async function () {
+    try {
+        const sesi = await supabaseClient.auth.getSession();
+        const user = sesi.data.session && sesi.data.session.user;
+
+        if (!user) return false;
+
+        const hasil = await supabaseClient
+            .from("user_targets")
+            .select("targets")
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+        if (hasil.error) throw hasil.error;
+
+        if (hasil.data && hasil.data.targets) {
+            Object.assign(T, hasil.data.targets);
+            localStorage.setItem(KUNCI, JSON.stringify(T));
+            if (window.renderTarget) window.renderTarget();
+            return true;
+        }
+
+        return false;
+    } catch (e) {
+        console.error("Pengambilan target gagal:", e);
+        return false;
+    }
+}
     function selesai(k) { return T[k].terakhir === hariIni(); }
     function posTarget(k) { return selesai(k) && T[k].sebelum ? T[k].sebelum.pos : T[k].pos; }
     function api(k) { const t = T[k]; return (t.terakhir === hariIni() || t.terakhir === kemarin()) ? t.streak : 0; }
@@ -946,5 +1041,59 @@ sesuaikanBagian();
 
 tampilkanSurah();
 </script>
+<script>
+    const statusSupabase = document.getElementById("status-supabase");
+
+    function tampilkanStatusSupabase(pesan, error = false) {
+        statusSupabase.textContent = pesan;
+        statusSupabase.style.color = error ? "#b42318" : "#245c3a";
+    }
+
+    document.getElementById("btn-daftar-supabase").addEventListener("click", async function () {
+        const email = document.getElementById("email-supabase").value.trim();
+        const password = document.getElementById("password-supabase").value;
+
+        if (!email || password.length < 6) {
+            tampilkanStatusSupabase("Isi email dan kata sandi minimal 6 karakter.", true);
+            return;
+        }
+
+        tampilkanStatusSupabase("Mendaftarkan akun...");
+
+        const hasil = await supabaseClient.auth.signUp({
+            email: email,
+            password: password
+        });
+
+        if (hasil.error) {
+            tampilkanStatusSupabase("Pendaftaran gagal: " + hasil.error.message, true);
+        } else {
+            tampilkanStatusSupabase(
+                hasil.data.session
+                    ? "Akun berhasil dibuat dan sudah masuk."
+                    : "Akun berhasil dibuat. Periksa email untuk konfirmasi."
+            );
+        }
+    });
+
+    document.getElementById("btn-masuk-supabase").addEventListener("click", async function () {
+        const email = document.getElementById("email-supabase").value.trim();
+        const password = document.getElementById("password-supabase").value;
+
+        tampilkanStatusSupabase("Memproses login...");
+
+        const hasil = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (hasil.error) {
+            tampilkanStatusSupabase("Login gagal: " + hasil.error.message, true);
+        } else {
+            tampilkanStatusSupabase("Berhasil masuk.");
+            await window.ambilTargetDariSupabase();
+        }
+    });
+</script>
 </body>
-</html>  
+</html>
