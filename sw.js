@@ -1,4 +1,4 @@
-const VERSI = "nura-v1";
+const VERSI = "nura-v2";
 const INTI = ["./", "index.html", "quran-halaman.html", "tafsir.html", "tajwid.html", "makharij.html", "target.html", "qibla.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
