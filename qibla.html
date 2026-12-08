@@ -132,11 +132,11 @@ h1 { margin:14px 0 2px; text-align:center; font-family:"Cormorant Garamond",Geor
         $("ikon-kaabah").setAttribute("transform", "rotate(" + (-sudutPenanda).toFixed(1) + " 150 52)");
 
         if (heading === null) {
-            $("dial").setAttribute("transform", "rotate(0 150 150)");
-            $("kompas").classList.remove("tepat");
+          $("dial").setAttribute("transform", "rotate(0 150 150)");
+          $("kompas").classList.remove("tepat");
             return;
         }
-        $("dial").setAttribute("transform", "rotate(0 150 150)");
+        $("huruf-arah").setAttribute("transform", "rotate(" + (-heading).toFixed(1) + " 150 150)");
         const beda = ((kiblat - heading + 540) % 360) - 180;
         const tepat = Math.abs(beda) <= 4;
         $("kompas").classList.toggle("tepat", tepat);
