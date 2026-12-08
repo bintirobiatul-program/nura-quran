@@ -56,8 +56,11 @@ h1 { margin:14px 0 2px; text-align:center; font-family:"Cormorant Garamond",Geor
                 <text x="262" y="157" text-anchor="middle" fill="#a9b8a8" font-size="16">T</text>
                 <text x="150" y="272" text-anchor="middle" fill="#a9b8a8" font-size="16">S</text>
                 <text x="38" y="157" text-anchor="middle" fill="#a9b8a8" font-size="16">B</text>
-                <g id="penanda-kiblat">
-                    <line x1="150" y1="150" x2="150" y2="62" stroke="#d9b86c" stroke-width="2" stroke-dasharray="4 5"/>
+            </g>
+            <!-- Penanda kiblat bergerak mengikuti arah, tetapi ikon Ka'bah tetap tegak -->
+            <g id="penanda-kiblat">
+                <line x1="150" y1="150" x2="150" y2="62" stroke="#d9b86c" stroke-width="2" stroke-dasharray="4 5"/>
+                <g id="ikon-kaabah">
                     <rect x="136" y="38" width="28" height="28" rx="3" fill="#111"/>
                     <rect x="136" y="46" width="28" height="5" fill="#d9b86c"/>
                 </g>
@@ -117,11 +120,17 @@ h1 { margin:14px 0 2px; text-align:center; font-family:"Cormorant Garamond",Geor
         $("arah").textContent = "Arah " + mataAngin[Math.round(kiblat / 45) % 8] + " (diukur searah jarum jam dari utara)";
         $("jarak").textContent = "Jarak ke Ka’bah sekitar " + Math.round(km).toLocaleString("id-ID") + " km";
         $("lokasi").textContent = "📍 " + lok.nama;
-        $("penanda-kiblat").setAttribute("transform", "rotate(" + kiblat.toFixed(1) + " 150 150)");
         gambar();
     }
 
     function gambar() {
+        const sudutPenanda = heading === null
+            ? kiblat
+            : ((kiblat - heading + 360) % 360);
+        $("penanda-kiblat").setAttribute("transform", "rotate(" + sudutPenanda.toFixed(1) + " 150 150)");
+        // Putar balik ikon agar Ka'bah tidak ikut miring/berputar saat penandanya bergerak.
+        $("ikon-kaabah").setAttribute("transform", "rotate(" + (-sudutPenanda).toFixed(1) + " 150 52)");
+
         if (heading === null) {
             $("dial").setAttribute("transform", "rotate(0 150 150)");
             $("kompas").classList.remove("tepat");
